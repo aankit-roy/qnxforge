@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AgentStatusProvider } from "@/components/agent/agent-status-provider";
@@ -37,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-canvas text-ink font-sans">
         <ThemeProvider>
           <AgentStatusProvider>
-            <AppShell>{children}</AppShell>
+            <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
+              <AppShell>{children}</AppShell>
+            </Suspense>
           </AgentStatusProvider>
         </ThemeProvider>
       </body>
