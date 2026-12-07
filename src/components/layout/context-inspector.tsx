@@ -70,13 +70,16 @@ export function ContextInspector({ onClose }: { onClose: () => void }) {
             <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
               Agent State
             </span>
-            <Badge tone="neutral">Phase 1 Shell</Badge>
+            <Badge tone={status.agentOnline ? "success" : "neutral"}>
+              {status.agentOnline ? "Agent Online" : "Offline"}
+            </Badge>
           </div>
           <div className="rounded-lg border border-border-subtle bg-surface p-3 space-y-2.5">
             <AgentStatusBadge state={status.state} />
             <p className="text-[11px] leading-relaxed text-ink-secondary">
-              QNXForge never simulates compilation as real builds. Connect the
-              authenticated local Windows agent (Phase 3) to probe QNX SDP 8.0.
+              {status.state === "connected_qnx"
+                ? `Verified ${status.qnxBasePath ?? "QNX SDP 8.0"} (${status.availableTargets.length} qcc targets).`
+                : "QNXForge never simulates compilation as real builds. Run the local Windows agent to probe QNX SDP 8.0."}
             </p>
             <div className="flex items-center gap-2 pt-1">
               <Button

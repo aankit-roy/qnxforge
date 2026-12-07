@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "agent:dev": "npm --prefix agent run dev",
+    "agent:build": "npm --prefix agent run build",
+    "agent:start": "npm --prefix agent run start"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

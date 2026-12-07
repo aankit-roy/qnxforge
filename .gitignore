@@ -45,3 +45,8 @@ next-env.d.ts
 /prisma/*.db-journal
 /.qnxforge/
 
+# local agent build & env
+/agent/dist/
+/agent/.env
+
+
