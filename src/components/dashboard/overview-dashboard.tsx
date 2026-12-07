@@ -20,6 +20,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useAgentStatus } from "@/components/agent/agent-status-provider";
+import { BuildStatusBadge } from "@/components/builds/build-status-badge";
 import { ProjectFormModal } from "@/components/projects/project-form-modal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Modal } from "@/components/ui/modal";
 import { AgentStatusBadge } from "@/components/ui/status-indicator";
 import type { ProjectSummary } from "@/types/project";
 
@@ -83,7 +83,6 @@ export function OverviewDashboard() {
   const [formattedDate, setFormattedDate] = useState<string>("—");
   const [overview, setOverview] = useState<OverviewData>(INITIAL_OVERVIEW);
   const [newProjectOpen, setNewProjectOpen] = useState(false);
-  const [quickBuildOpen, setQuickBuildOpen] = useState(false);
 
   const loadOverview = useCallback(async () => {
     try {
@@ -236,14 +235,13 @@ export function OverviewDashboard() {
             <FolderPlus className="h-3.5 w-3.5" aria-hidden="true" />
             New Project
           </Button>
-          <Button
-            variant="primary"
-            size="md"
-            onClick={() => setQuickBuildOpen(true)}
+          <Link
+            href="/build-center"
+            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-accent px-3.5 text-xs font-medium text-white shadow-xs hover:bg-accent-hover transition-colors"
           >
             <Play className="h-3.5 w-3.5" aria-hidden="true" />
             Quick Build
-          </Button>
+          </Link>
         </div>
       </section>
 
@@ -352,11 +350,9 @@ export function OverviewDashboard() {
                   aria-hidden="true"
                 />
                 <p className="leading-relaxed">
-                  Local QNX agent ({status.agentUrl}) is currently disconnected.
-                  QNX SDP 8.0 detection (<code className="font-mono text-ink">C:\QNX\qnx800_2</code>) and{" "}
-                  <code className="font-mono text-ink">qcc</code> verification
-                  will be enabled in Phase 3 without simulating toolchain
-                  responses.
+                  {status.state === "connected_qnx"
+                    ? `Verified ${status.sdpVersion} at ${status.qnxBasePath} (${status.availableTargets.length} qcc targets ready).`
+                    : `Local QNX agent (${status.agentUrl}) is currently disconnected. Start it with "npm run agent:dev" to verify C:\\QNX\\qnx800_2 and qcc.`}
                 </p>
               </div>
             )}
@@ -408,7 +404,7 @@ export function OverviewDashboard() {
                 />
                 Start Build
               </span>
-              <Badge tone="neutral">Phase 4</Badge>
+              <Badge tone="success">Active</Badge>
             </Link>
 
             <Link
@@ -430,7 +426,7 @@ export function OverviewDashboard() {
                 <ServerCog className="h-4 w-4 text-success" aria-hidden="true" />
                 Check QNX Environment
               </span>
-              <Badge tone="neutral">Phase 3</Badge>
+              <Badge tone="success">Active</Badge>
             </Link>
           </CardContent>
         </Card>
@@ -473,11 +469,15 @@ export function OverviewDashboard() {
                   <tbody className="divide-y divide-border-subtle">
                     {overview.recentBuilds.map((b) => (
                       <tr key={b.id}>
-                        <td className="px-3.5 py-2.5 font-medium">{b.status}</td>
+                        <td className="px-3.5 py-2.5 font-medium">
+                          <BuildStatusBadge status={b.status} />
+                        </td>
                         <td className="px-3.5 py-2.5">{b.projectName}</td>
                         <td className="px-3.5 py-2.5">{b.buildProfile}</td>
                         <td className="px-3.5 py-2.5 font-mono">
-                          {b.durationMs != null ? `${b.durationMs} ms` : "—"}
+                          {b.durationMs != null
+                            ? `${(b.durationMs / 1000).toFixed(2)}s`
+                            : "—"}
                         </td>
                         <td className="px-3.5 py-2.5 font-mono">
                           {b.exitCode ?? "—"}
@@ -661,49 +661,6 @@ export function OverviewDashboard() {
           void loadOverview();
         }}
       />
-
-      <Modal
-        open={quickBuildOpen}
-        onClose={() => setQuickBuildOpen(false)}
-        title="QNX Build Pre-Flight Check"
-        description="Builds cannot run until the local QNX agent (Phase 3) and Build Center (Phase 4) are active."
-        footer={
-          <>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setQuickBuildOpen(false)}
-            >
-              Close
-            </Button>
-            <Link
-              href="/environment"
-              onClick={() => setQuickBuildOpen(false)}
-              className="inline-flex h-7 items-center rounded-md bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
-            >
-              Open QNX Environment
-            </Link>
-          </>
-        }
-      >
-        <div className="space-y-2.5">
-          <p>
-            QNXForge never simulates compilation or fabricates compiler output.
-            Current readiness:
-          </p>
-          <ul className="list-disc space-y-1 pl-5 text-ink">
-            <li>
-              Projects registered:{" "}
-              <strong>{overview.stats.totalProjects}</strong>
-            </li>
-            <li>
-              Phase 3: Connect the authenticated local Windows 11 agent to{" "}
-              <code className="font-mono">C:\QNX\qnx800_2</code>.
-            </li>
-            <li>Phase 4: Trigger builds from the Build Center.</li>
-          </ul>
-        </div>
-      </Modal>
     </div>
   );
 }

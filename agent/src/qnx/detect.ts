@@ -149,7 +149,7 @@ function toPosixSlashes(winPath: string): string {
   return winPath.replace(/\\/g, "/").replace(/\/+$/, "");
 }
 
-function buildSanitizedQnxEnv(qnxBasePath: string): {
+export function buildSanitizedQnxEnv(qnxBasePath: string): {
   qnxHost: string;
   qnxTarget: string;
   env: NodeJS.ProcessEnv;

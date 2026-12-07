@@ -1,6 +1,13 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { AgentConfig } from "../env.js";
 import {
+  cancelAgentBuild,
+  getAgentBuildStatus,
+  startQnxBuild,
+  type AgentBuildAction,
+  type AgentBuildMode,
+} from "../process/build-manager.js";
+import {
   discoverQnxInstallations,
   verifyQnxEnvironment,
 } from "../qnx/detect.js";
@@ -146,6 +153,91 @@ export async function handleAgentRequest(
       defaultBasePath: config.defaultQnxBase,
     });
     sendJson(res, 200, report);
+    return;
+  }
+
+  if (method === "POST" && pathname === "/builds/start") {
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(req);
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message === "BODY_TOO_LARGE"
+          ? "Request body exceeds 256 KB limit."
+          : "Invalid JSON body.";
+      sendJson(res, 400, { error: msg });
+      return;
+    }
+
+    const buildId = typeof body.buildId === "string" ? body.buildId : "";
+    const projectDirectory =
+      typeof body.projectDirectory === "string" ? body.projectDirectory : "";
+    const qnxBasePath =
+      typeof body.qnxBasePath === "string" ? body.qnxBasePath : undefined;
+    const mode = body.mode as AgentBuildMode;
+    const action = body.action as AgentBuildAction;
+    const targetVariant =
+      typeof body.targetVariant === "string" ? body.targetVariant : "";
+    const flags = Array.isArray(body.flags)
+      ? body.flags.filter((f): f is string => typeof f === "string")
+      : [];
+    const timeoutMs =
+      typeof body.timeoutMs === "number" ? body.timeoutMs : undefined;
+
+    if (
+      !["make", "qcc", "qpp"].includes(mode) ||
+      !["build", "clean", "rebuild"].includes(action)
+    ) {
+      sendJson(res, 400, { error: "Invalid build mode or action." });
+      return;
+    }
+
+    try {
+      const snapshot = await startQnxBuild(
+        {
+          buildId,
+          projectDirectory,
+          qnxBasePath,
+          mode,
+          action,
+          targetVariant,
+          flags,
+          timeoutMs,
+        },
+        config.defaultQnxBase
+      );
+      sendJson(res, 202, snapshot);
+    } catch (err) {
+      sendJson(res, 400, {
+        error: err instanceof Error ? err.message : "Failed to start build.",
+      });
+    }
+    return;
+  }
+
+  const buildStatusMatch = pathname.match(/^\/builds\/([a-zA-Z0-9_-]+)$/);
+  if (method === "GET" && buildStatusMatch) {
+    const buildId = buildStatusMatch[1];
+    const afterSeqRaw = url.searchParams.get("afterSeq") ?? "0";
+    const afterSeq = Math.max(0, Number.parseInt(afterSeqRaw, 10) || 0);
+    const snapshot = getAgentBuildStatus(buildId, afterSeq);
+    if (!snapshot) {
+      sendJson(res, 404, { error: "Build job not found in local agent." });
+      return;
+    }
+    sendJson(res, 200, snapshot);
+    return;
+  }
+
+  const buildCancelMatch = pathname.match(/^\/builds\/([a-zA-Z0-9_-]+)\/cancel$/);
+  if (method === "POST" && buildCancelMatch) {
+    const buildId = buildCancelMatch[1];
+    const snapshot = cancelAgentBuild(buildId);
+    if (!snapshot) {
+      sendJson(res, 404, { error: "Build job not found in local agent." });
+      return;
+    }
+    sendJson(res, 200, snapshot);
     return;
   }
 
