@@ -439,23 +439,60 @@ export async function readProjectFileContent(
 }
 
 export async function getWorkspaceOverviewData() {
-  const [totalProjects, totalBuilds, successfulBuilds, failedBuilds, recentProjects, recentBuilds] =
-    await Promise.all([
-      prisma.project.count(),
-      prisma.build.count(),
-      prisma.build.count({ where: { status: "SUCCESS" } }),
-      prisma.build.count({ where: { status: "FAILED" } }),
-      listProjects(),
-      prisma.build.findMany({
-        orderBy: { startedAt: "desc" },
-        take: 8,
-        include: {
-          project: {
-            select: { id: true, name: true },
-          },
+  const [
+    totalProjects,
+    totalBuilds,
+    successfulBuilds,
+    failedBuilds,
+    recentProjects,
+    recentBuilds,
+    allBuildsForChart,
+  ] = await Promise.all([
+    prisma.project.count(),
+    prisma.build.count(),
+    prisma.build.count({ where: { status: "SUCCESS" } }),
+    prisma.build.count({ where: { status: "FAILED" } }),
+    listProjects(),
+    prisma.build.findMany({
+      orderBy: { startedAt: "desc" },
+      take: 8,
+      include: {
+        project: {
+          select: { id: true, name: true },
         },
-      }),
-    ]);
+      },
+    }),
+    prisma.build.findMany({
+      orderBy: { startedAt: "asc" },
+      take: 200,
+      select: {
+        startedAt: true,
+        status: true,
+      },
+    }),
+  ]);
+
+  const seriesMap = new Map<
+    string,
+    { date: string; successful: number; failed: number; other: number }
+  >();
+  for (const row of allBuildsForChart) {
+    const day = row.startedAt.toISOString().slice(0, 10);
+    const bucket = seriesMap.get(day) ?? {
+      date: day,
+      successful: 0,
+      failed: 0,
+      other: 0,
+    };
+    if (row.status === "SUCCESS") {
+      bucket.successful += 1;
+    } else if (row.status === "FAILED" || row.status === "TIMED_OUT") {
+      bucket.failed += 1;
+    } else {
+      bucket.other += 1;
+    }
+    seriesMap.set(day, bucket);
+  }
 
   return {
     stats: {
@@ -464,6 +501,7 @@ export async function getWorkspaceOverviewData() {
       successfulBuilds,
       failedBuilds,
     },
+    analyticsSeries: Array.from(seriesMap.values()).slice(-14),
     recentProjects: recentProjects.slice(0, 5),
     recentBuilds: recentBuilds.map((b) => ({
       id: b.id,

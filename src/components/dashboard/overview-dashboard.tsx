@@ -20,6 +20,10 @@ import {
   XCircle,
 } from "lucide-react";
 import { useAgentStatus } from "@/components/agent/agent-status-provider";
+import {
+  BuildAnalyticsChart,
+  type AnalyticsDayPoint,
+} from "@/components/analytics/build-analytics-chart";
 import { BuildStatusBadge } from "@/components/builds/build-status-badge";
 import { ProjectFormModal } from "@/components/projects/project-form-modal";
 import { Badge } from "@/components/ui/badge";
@@ -53,6 +57,7 @@ interface OverviewData {
     successfulBuilds: number;
     failedBuilds: number;
   };
+  analyticsSeries: AnalyticsDayPoint[];
   recentProjects: ProjectSummary[];
   recentBuilds: OverviewBuildItem[];
 }
@@ -64,6 +69,7 @@ const INITIAL_OVERVIEW: OverviewData = {
     successfulBuilds: 0,
     failedBuilds: 0,
   },
+  analyticsSeries: [],
   recentProjects: [],
   recentBuilds: [],
 };
@@ -415,7 +421,7 @@ export function OverviewDashboard() {
                 <Stethoscope className="h-4 w-4 text-warning" aria-hidden="true" />
                 Analyze Logs
               </span>
-              <Badge tone="neutral">Phase 5</Badge>
+              <Badge tone="success">Active</Badge>
             </Link>
 
             <Link
@@ -544,11 +550,9 @@ export function OverviewDashboard() {
               </div>
             </div>
 
-            <EmptyState
-              icon={BarChart3}
-              title="Insufficient build history"
-              description="Charts appear automatically once SQLite stores verified QNX build records."
-              className="py-8"
+            <BuildAnalyticsChart
+              series={overview.analyticsSeries}
+              height={200}
             />
           </CardContent>
         </Card>

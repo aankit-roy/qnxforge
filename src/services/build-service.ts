@@ -3,6 +3,7 @@ import path from "node:path";
 import { prisma } from "@/lib/database/prisma";
 import type { StartBuildInput } from "@/lib/validation/build-schema";
 import { probeAndPersistAgentStatus } from "@/services/agent-service";
+import { persistBuildDiagnostics } from "@/services/diagnostic-service";
 import { ServiceError } from "@/services/project-service";
 import type {
   BuildDetailWithLogs,
@@ -289,6 +290,15 @@ export async function startQnxBuildExecution(
       },
     });
 
+    if (isTerminal) {
+      await persistBuildDiagnostics(
+        created.id,
+        agentBuild.logs,
+        project.directory,
+        agentBuild.exitCode
+      );
+    }
+
     return {
       build: mapBuildRow(updated),
       logs: agentBuild.logs,
@@ -369,7 +379,12 @@ export async function getBuildDetailWithLogs(
             : agentSnap;
 
           await persistLogLines(buildId, fullSnap.logs);
-          const counts = countCompilerIssues(fullSnap.logs);
+          const diagReport = await persistBuildDiagnostics(
+            buildId,
+            fullSnap.logs,
+            build.project.directory,
+            fullSnap.exitCode
+          );
 
           const updated = await prisma.build.update({
             where: { id: buildId },
@@ -381,8 +396,8 @@ export async function getBuildDetailWithLogs(
                 : new Date(),
               durationMs: fullSnap.durationMs,
               exitCode: fullSnap.exitCode,
-              errorCount: counts.errorCount,
-              warningCount: counts.warningCount,
+              errorCount: diagReport.totalErrors,
+              warningCount: diagReport.totalWarnings,
               outputReference: getRelativeLogRef(buildId),
             },
             include: {

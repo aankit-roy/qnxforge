@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import type { OnMount } from "@monaco-editor/react";
 import { useTheme } from "@/components/theme/theme-provider";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -59,12 +61,31 @@ export function MonacoCodeViewer({
   filePath,
   content,
   height = "460px",
+  highlightLine = null,
 }: {
   filePath: string;
   content: string;
   height?: string;
+  highlightLine?: number | null;
 }) {
   const { resolvedTheme } = useTheme();
+  const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
+
+  const handleMount: OnMount = (editor) => {
+    editorRef.current = editor;
+    if (highlightLine && highlightLine > 0) {
+      editor.revealLineInCenter(highlightLine);
+      editor.setPosition({ lineNumber: highlightLine, column: 1 });
+    }
+  };
+
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (editor && highlightLine && highlightLine > 0) {
+      editor.revealLineInCenter(highlightLine);
+      editor.setPosition({ lineNumber: highlightLine, column: 1 });
+    }
+  }, [highlightLine, filePath, content]);
 
   return (
     <div className="overflow-hidden rounded-lg border border-border-subtle">
@@ -73,6 +94,7 @@ export function MonacoCodeViewer({
         language={detectMonacoLanguage(filePath)}
         value={content}
         theme={resolvedTheme === "dark" ? "vs-dark" : "light"}
+        onMount={handleMount}
         options={{
           readOnly: true,
           minimap: { enabled: false },

@@ -1,0 +1,253 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  FolderGit2,
+  ShieldCheck,
+  SlidersHorizontal,
+  XCircle,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+import type { ConfigValidationReport } from "@/types/diagnostics";
+import type { ProjectSummary } from "@/types/project";
+
+export function ConfigurationWorkspace() {
+  const [projects, setProjects] = useState<ProjectSummary[]>([]);
+  const [selectedProjectId, setSelectedProjectId] = useState<string>("");
+  const [report, setReport] = useState<ConfigValidationReport | null>(null);
+  const [validating, setValidating] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/projects", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.projects) return;
+        const list: ProjectSummary[] = data.projects;
+        setProjects(list);
+        if (list.length > 0) {
+          setSelectedProjectId(list[0].id);
+        }
+      })
+      .catch(() => {
+        // Keep empty state
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleValidate = async () => {
+    if (!selectedProjectId) return;
+    setValidating(true);
+    try {
+      const res = await fetch("/api/configuration/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ projectId: selectedProjectId }),
+      });
+      if (res.ok) {
+        const data: ConfigValidationReport = await res.json();
+        setReport(data);
+      }
+    } finally {
+      setValidating(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <section className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-ink">
+            QNX Configuration Validator
+          </h1>
+          <p className="text-xs text-ink-secondary">
+            Inspect project Makefiles, target architectures, include/library
+            directories, and QNX SDP 8.0 environment alignment without modifying
+            your files.
+          </p>
+        </div>
+
+        <Button
+          variant="primary"
+          size="md"
+          disabled={!selectedProjectId || validating}
+          onClick={() => void handleValidate()}
+        >
+          <ShieldCheck className="h-3.5 w-3.5" />
+          {validating ? "Validating..." : "Run Validation"}
+        </Button>
+      </section>
+
+      {projects.length === 0 ? (
+        <Card>
+          <CardContent className="p-6">
+            <EmptyState
+              icon={FolderGit2}
+              title="No QNX projects registered"
+              description="Register or create a QNX project first to validate its configuration."
+              actions={
+                <Link
+                  href="/projects"
+                  className="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover"
+                >
+                  Go to Projects
+                </Link>
+              }
+            />
+          </CardContent>
+        </Card>
+      ) : (
+        <>
+          <Card>
+            <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+              <label className="text-xs font-medium text-ink shrink-0">
+                Project to Validate:
+              </label>
+              <select
+                aria-label="Select project to validate"
+                value={selectedProjectId}
+                onChange={(e) => {
+                  setSelectedProjectId(e.target.value);
+                  setReport(null);
+                }}
+                className="h-9 flex-1 rounded-lg border border-border-subtle bg-canvas px-3 text-xs text-ink focus:border-accent focus:outline-none"
+              >
+                {projects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.targetArchitecture}) — {p.directory}
+                  </option>
+                ))}
+              </select>
+            </CardContent>
+          </Card>
+
+          {!report ? (
+            <Card>
+              <CardContent className="p-6">
+                <EmptyState
+                  icon={SlidersHorizontal}
+                  title="Ready to validate configuration"
+                  description="Click Run Validation to inspect Makefile references, target architecture alignment, directory accessibility, and QNX SDP 8.0 readiness."
+                  actions={
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={validating}
+                      onClick={() => void handleValidate()}
+                    >
+                      Run Validation Now
+                    </Button>
+                  }
+                />
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <Card>
+                  <CardContent className="flex items-center justify-between p-4">
+                    <div>
+                      <div className="text-xs text-ink-secondary">
+                        Passed Checks
+                      </div>
+                      <div className="mt-1 text-2xl font-semibold text-success tabular-nums">
+                        {report.summary.passed}
+                      </div>
+                    </div>
+                    <CheckCircle2 className="h-5 w-5 text-success" />
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="flex items-center justify-between p-4">
+                    <div>
+                      <div className="text-xs text-ink-secondary">Warnings</div>
+                      <div className="mt-1 text-2xl font-semibold text-warning tabular-nums">
+                        {report.summary.warnings}
+                      </div>
+                    </div>
+                    <AlertTriangle className="h-5 w-5 text-warning" />
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="flex items-center justify-between p-4">
+                    <div>
+                      <div className="text-xs text-ink-secondary">Errors</div>
+                      <div className="mt-1 text-2xl font-semibold text-error tabular-nums">
+                        {report.summary.errors}
+                      </div>
+                    </div>
+                    <XCircle className="h-5 w-5 text-error" />
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card>
+                <CardHeader>
+                  <div className="space-y-0.5">
+                    <CardTitle>Validation Findings — {report.projectName}</CardTitle>
+                    <CardDescription>
+                      Validated at {report.validatedAt} (read-only inspection)
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {report.checks.map((check) => (
+                    <div
+                      key={check.id}
+                      className="rounded-lg border border-border-subtle bg-elevated/35 p-3.5 text-xs space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-2 font-semibold text-ink">
+                          {check.status === "pass" ? (
+                            <CheckCircle2 className="h-4 w-4 text-success" />
+                          ) : check.status === "warn" ? (
+                            <AlertTriangle className="h-4 w-4 text-warning" />
+                          ) : (
+                            <XCircle className="h-4 w-4 text-error" />
+                          )}
+                          {check.title}
+                        </span>
+                        <Badge
+                          tone={
+                            check.status === "pass"
+                              ? "success"
+                              : check.status === "warn"
+                              ? "warning"
+                              : "error"
+                          }
+                        >
+                          {check.status}
+                        </Badge>
+                      </div>
+                      <p className="text-ink-secondary">{check.explanation}</p>
+                      {check.suggestedCorrection ? (
+                        <p className="rounded border border-border-subtle bg-surface px-2.5 py-1.5 text-ink">
+                          <strong>Suggested Correction:</strong>{" "}
+                          {check.suggestedCorrection}
+                        </p>
+                      ) : null}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
