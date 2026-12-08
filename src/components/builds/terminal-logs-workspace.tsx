@@ -73,28 +73,28 @@ export function TerminalLogsWorkspace() {
   }, [loadLogDetail]);
 
   return (
-    <div className="space-y-6">
-      <section className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            Terminal / Logs
+    <div className="space-y-7">
+      <section className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface p-6 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            🖥️ Terminal / Logs
           </h1>
-          <p className="text-xs text-ink-secondary">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             Inspect persisted timestamped stdout/stderr compiler logs captured
             from the local QNX SDP 8.0 agent.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => void refreshList()}>
-            <RefreshCw className="h-3.5 w-3.5" />
+        <div className="flex items-center gap-2.5">
+          <Button variant="outline" size="md" onClick={() => void refreshList()}>
+            <RefreshCw className="h-4 w-4" />
             Refresh
           </Button>
           <Link
             href="/build-center"
-            className="inline-flex h-7 items-center rounded-md bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
           >
-            Open Build Center
+            ⚡ Open Build Center
           </Link>
         </div>
       </section>
@@ -109,9 +109,9 @@ export function TerminalLogsWorkspace() {
               actions={
                 <Link
                   href="/build-center"
-                  className="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover"
                 >
-                  Go to Build Center
+                  ⚡ Go to Build Center
                 </Link>
               }
             />
@@ -121,8 +121,8 @@ export function TerminalLogsWorkspace() {
         <>
           <Card>
             <CardHeader>
-              <div className="space-y-0.5">
-                <CardTitle>Select Build Log</CardTitle>
+              <div className="space-y-1">
+                <CardTitle>📜 Select Build Log</CardTitle>
                 <CardDescription>
                   Stored on disk under <code className="font-mono">.qnxforge/logs/</code>
                 </CardDescription>
@@ -140,7 +140,7 @@ export function TerminalLogsWorkspace() {
                   setSelectedBuildId(id);
                   void loadLogDetail(id);
                 }}
-                className="h-9 flex-1 rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink focus:border-accent focus:outline-none"
+                className="h-10 flex-1 rounded-lg border border-border-subtle bg-canvas px-3.5 font-mono text-sm text-ink focus:border-accent focus:outline-none"
               >
                 {builds.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -150,7 +150,7 @@ export function TerminalLogsWorkspace() {
                 ))}
               </select>
               {selectedBuild?.commandSummary ? (
-                <code className="rounded-lg border border-border-subtle bg-elevated/40 px-3 py-2 font-mono text-[11px] text-ink-secondary">
+                <code className="rounded-lg border border-border-subtle bg-elevated/40 px-3.5 py-2.5 font-mono text-xs text-ink-secondary">
                   {selectedBuild.commandSummary}
                 </code>
               ) : null}

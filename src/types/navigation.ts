@@ -16,6 +16,7 @@ export type NavIconName =
 export interface NavItem {
   id: string;
   label: string;
+  emoji: string;
   href: string;
   icon: NavIconName;
   section: NavSectionId;

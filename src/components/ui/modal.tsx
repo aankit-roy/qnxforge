@@ -49,26 +49,26 @@ export function Modal({
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-[1px]"
+        className="fixed inset-0 bg-black/65 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
         className={cn(
-          "relative z-10 w-full max-w-lg rounded-xl border border-border-subtle bg-surface text-ink shadow-[var(--shadow-elevated)]",
+          "qnx-page-enter relative z-10 w-full max-w-lg rounded-2xl border border-border-subtle bg-surface text-ink shadow-[var(--shadow-elevated)]",
           className
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border-subtle px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-border-subtle px-6 py-4">
           <div>
             <h2
               id="qnxforge-modal-title"
-              className="text-sm font-semibold text-ink"
+              className="text-base font-semibold text-ink"
             >
               {title}
             </h2>
             {description ? (
-              <p className="mt-0.5 text-xs text-ink-secondary">{description}</p>
+              <p className="mt-1 text-sm text-ink-secondary">{description}</p>
             ) : null}
           </div>
           <Button
@@ -80,11 +80,11 @@ export function Modal({
             <X className="h-4 w-4" />
           </Button>
         </div>
-        <div className="px-5 py-4 text-xs leading-relaxed text-ink-secondary">
+        <div className="px-6 py-5 text-sm leading-relaxed text-ink-secondary">
           {children}
         </div>
         {footer ? (
-          <div className="flex items-center justify-end gap-2 border-t border-border-subtle px-5 py-3">
+          <div className="flex items-center justify-end gap-2.5 border-t border-border-subtle px-6 py-4">
             {footer}
           </div>
         ) : null}

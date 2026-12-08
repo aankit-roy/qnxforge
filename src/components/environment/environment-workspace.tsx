@@ -48,17 +48,17 @@ export function EnvironmentWorkspace() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Header */}
-      <section className="flex flex-col gap-4 rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)] lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-semibold tracking-tight text-ink">
-              QNX Environment
+      <section className="flex flex-col gap-5 rounded-2xl border border-border-subtle bg-surface p-6 shadow-[var(--shadow-card)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              🔌 QNX Environment
             </h1>
             <AgentStatusBadge state={status.state} />
           </div>
-          <p className="text-xs text-ink-secondary">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             Detect local QNX SDP 8.0 installations, verify{" "}
             <code className="font-mono text-ink">QNX_HOST</code> /{" "}
             <code className="font-mono text-ink">QNX_TARGET</code>, and inspect
@@ -66,14 +66,14 @@ export function EnvironmentWorkspace() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Button
             variant="outline"
             size="md"
             disabled={isChecking}
             onClick={() => void detectInstallations()}
           >
-            <FolderSearch className="h-3.5 w-3.5" />
+            <FolderSearch className="h-4 w-4" />
             Detect QNX Installation
           </Button>
           <Button
@@ -82,7 +82,7 @@ export function EnvironmentWorkspace() {
             disabled={isChecking}
             onClick={() => void verifyEnvironment(status.qnxBasePath ?? undefined)}
           >
-            <ShieldCheck className="h-3.5 w-3.5" />
+            <ShieldCheck className="h-4 w-4" />
             Verify Environment
           </Button>
           <Button
@@ -93,7 +93,7 @@ export function EnvironmentWorkspace() {
           >
             <RefreshCw
               className={
-                isChecking ? "h-3.5 w-3.5 animate-spin" : "h-3.5 w-3.5"
+                isChecking ? "h-4 w-4 animate-spin" : "h-4 w-4"
               }
             />
             {isChecking ? "Checking..." : "Reconnect Agent"}
@@ -103,16 +103,16 @@ export function EnvironmentWorkspace() {
 
       {lastCheckMessage || status.errorMessage ? (
         <div
-          className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${
+          className={`flex items-start gap-3 rounded-2xl border px-5 py-4 text-sm ${
             status.state === "connected_qnx"
-              ? "border-success/30 bg-success/10 text-ink"
-              : "border-warning/30 bg-warning/10 text-ink"
+              ? "border-success/35 bg-success/10 text-ink"
+              : "border-warning/35 bg-warning/10 text-ink"
           }`}
         >
           {status.state === "connected_qnx" ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />
           ) : (
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
           )}
           <span>{lastCheckMessage ?? status.errorMessage}</span>
         </div>
@@ -122,16 +122,16 @@ export function EnvironmentWorkspace() {
       {!status.agentOnline ? (
         <Card>
           <CardHeader>
-            <div className="space-y-0.5">
-              <CardTitle>Start the Local Windows 11 QNX Agent</CardTitle>
+            <div className="space-y-1">
+              <CardTitle>🚀 Start the Local Windows 11 QNX Agent</CardTitle>
               <CardDescription>
                 The browser cannot directly invoke Windows binaries. Run the
                 local authenticated agent alongside the Next.js server.
               </CardDescription>
             </div>
-            <Badge tone="error">Agent Offline</Badge>
+            <Badge tone="error">🔴 Agent Offline</Badge>
           </CardHeader>
-          <CardContent className="space-y-3 text-xs">
+          <CardContent className="space-y-4 text-sm">
             <p className="text-ink-secondary">
               In a second terminal inside{" "}
               <code className="font-mono text-ink">
@@ -139,7 +139,7 @@ export function EnvironmentWorkspace() {
               </code>
               , start the local agent:
             </p>
-            <pre className="overflow-x-auto rounded-lg border border-border-subtle bg-terminal p-3.5 font-mono text-xs text-slate-100">
+            <pre className="overflow-x-auto rounded-xl border border-border-subtle bg-terminal p-4 font-mono text-sm text-slate-100">
               npm run agent:dev
             </pre>
             <p className="text-ink-secondary">
@@ -155,19 +155,19 @@ export function EnvironmentWorkspace() {
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader>
-            <div className="space-y-0.5">
-              <CardTitle>Toolchain & Environment Variables</CardTitle>
+            <div className="space-y-1">
+              <CardTitle>🧭 Toolchain & Environment Variables</CardTitle>
               <CardDescription>
                 Verified directly from the local Windows 11 QNX agent
               </CardDescription>
             </div>
             {status.verifiedAt ? (
-              <span className="font-mono text-[11px] text-ink-secondary">
+              <span className="font-mono text-xs text-ink-secondary">
                 Verified: {status.verifiedAt}
               </span>
             ) : null}
           </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <CardContent className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {[
               { label: "Agent Endpoint", value: status.agentUrl },
               {
@@ -201,13 +201,13 @@ export function EnvironmentWorkspace() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-lg border border-border-subtle bg-elevated/35 px-3.5 py-2.5"
+                className="rounded-xl border border-border-subtle bg-elevated/35 px-4 py-3"
               >
-                <div className="text-[11px] font-medium text-ink-secondary">
+                <div className="text-xs font-medium text-ink-secondary">
                   {item.label}
                 </div>
                 <div
-                  className="mt-1 truncate font-mono text-xs text-ink"
+                  className="mt-1 truncate font-mono text-sm text-ink"
                   title={item.value}
                 >
                   {item.value}
@@ -220,8 +220,8 @@ export function EnvironmentWorkspace() {
         {/* Custom SDP Path Override */}
         <Card>
           <CardHeader>
-            <div className="space-y-0.5">
-              <CardTitle>Select SDP Installation</CardTitle>
+            <div className="space-y-1">
+              <CardTitle>📂 Select SDP Installation</CardTitle>
               <CardDescription>
                 Switch between discovered QNX SDP 8.0 folders or verify a custom
                 path
@@ -230,8 +230,8 @@ export function EnvironmentWorkspace() {
           </CardHeader>
           <CardContent className="space-y-4">
             {status.detectedInstallations.length > 0 ? (
-              <div className="space-y-2">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
+              <div className="space-y-2.5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                   Detected Installations
                 </div>
                 {status.detectedInstallations.map((inst) => {
@@ -247,15 +247,15 @@ export function EnvironmentWorkspace() {
                         setCustomBasePath(inst.path);
                         void verifyEnvironment(inst.path);
                       }}
-                      className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
+                      className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                         active
-                          ? "border-accent/40 bg-accent/10 text-ink"
+                          ? "border-accent/45 bg-accent/10 text-ink"
                           : "border-border-subtle bg-elevated/35 text-ink-secondary hover:text-ink"
                       }`}
                     >
-                      <span className="truncate font-mono">{inst.path}</span>
+                      <span className="truncate font-mono text-xs">{inst.path}</span>
                       <Badge tone={inst.hasQcc ? "success" : "warning"}>
-                        {inst.hasQcc ? "qcc" : "no qcc"}
+                        {inst.hasQcc ? "✅ qcc" : "⚠️ no qcc"}
                       </Badge>
                     </button>
                   );
@@ -263,9 +263,9 @@ export function EnvironmentWorkspace() {
               </div>
             ) : null}
 
-            <form onSubmit={handleVerifyCustomPath} className="space-y-2">
-              <label className="block space-y-1">
-                <span className="text-[11px] font-medium text-ink">
+            <form onSubmit={handleVerifyCustomPath} className="space-y-3">
+              <label className="block space-y-1.5">
+                <span className="text-xs font-semibold text-ink">
                   Custom QNX SDP Directory
                 </span>
                 <input
@@ -273,13 +273,13 @@ export function EnvironmentWorkspace() {
                   value={customBasePath}
                   onChange={(e) => setCustomBasePath(e.target.value)}
                   placeholder="C:\QNX\qnx800_2"
-                  className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink focus:border-accent focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3.5 font-mono text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </label>
               <Button
                 type="submit"
                 variant="outline"
-                size="sm"
+                size="md"
                 className="w-full"
                 disabled={isChecking || !customBasePath.trim()}
               >
@@ -294,9 +294,9 @@ export function EnvironmentWorkspace() {
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-accent" />
-              <CardTitle>Verified qcc -V Targets</CardTitle>
+            <div className="flex items-center gap-2.5">
+              <Cpu className="h-4.5 w-4.5 text-accent" />
+              <CardTitle>🎯 Verified qcc -V Targets</CardTitle>
             </div>
             <Badge tone="neutral" className="tabular-nums">
               {status.availableTargets.length} targets
@@ -310,15 +310,15 @@ export function EnvironmentWorkspace() {
                 description="Connect the local agent to execute qcc -V and populate verified compilation targets."
               />
             ) : (
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {status.availableTargets.map((target) => (
                   <li
                     key={target.name}
-                    className="flex items-center justify-between rounded-lg border border-border-subtle bg-elevated/35 px-3.5 py-2 text-xs"
+                    className="flex items-center justify-between rounded-xl border border-border-subtle bg-elevated/35 px-4 py-3 text-sm"
                   >
                     <code className="font-mono text-ink">{target.name}</code>
                     {target.isDefault ? (
-                      <Badge tone="accent">default</Badge>
+                      <Badge tone="accent">⭐ default</Badge>
                     ) : null}
                   </li>
                 ))}
@@ -329,9 +329,9 @@ export function EnvironmentWorkspace() {
 
         <Card>
           <CardHeader>
-            <div className="flex items-center gap-2">
-              <ServerCog className="h-4 w-4 text-accent-secondary" />
-              <CardTitle>Environment Diagnostics</CardTitle>
+            <div className="flex items-center gap-2.5">
+              <ServerCog className="h-4.5 w-4.5 text-accent-secondary" />
+              <CardTitle>🩺 Environment Diagnostics</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
@@ -342,25 +342,25 @@ export function EnvironmentWorkspace() {
                 description="Start the local agent and click Reconnect Agent to inspect QNX_HOST, QNX_TARGET, qcc.exe, and make.exe."
               />
             ) : (
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {status.checks.map((check) => (
                   <li
                     key={check.id}
-                    className="flex items-start justify-between gap-3 rounded-lg border border-border-subtle bg-elevated/35 px-3.5 py-2.5 text-xs"
+                    className="flex items-start justify-between gap-3 rounded-xl border border-border-subtle bg-elevated/35 px-4 py-3 text-sm"
                   >
-                    <div className="flex items-start gap-2 min-w-0">
+                    <div className="flex items-start gap-2.5 min-w-0">
                       {check.status === "pass" ? (
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                       ) : check.status === "warn" ? (
-                        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
                       ) : (
-                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-error" />
+                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-error" />
                       )}
-                      <div className="min-w-0">
+                      <div className="min-w-0 space-y-0.5">
                         <div className="font-medium text-ink">
                           {check.label}
                         </div>
-                        <div className="break-all font-mono text-[11px] text-ink-secondary">
+                        <div className="break-all font-mono text-xs text-ink-secondary">
                           {check.detail}
                         </div>
                       </div>
@@ -374,7 +374,11 @@ export function EnvironmentWorkspace() {
                           : "error"
                       }
                     >
-                      {check.status}
+                      {check.status === "pass"
+                        ? "✅ pass"
+                        : check.status === "warn"
+                        ? "⚠️ warn"
+                        : "❌ fail"}
                     </Badge>
                   </li>
                 ))}

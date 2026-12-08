@@ -68,13 +68,13 @@ export function ConfigurationWorkspace() {
   };
 
   return (
-    <div className="space-y-6">
-      <section className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            QNX Configuration Validator
+    <div className="space-y-7">
+      <section className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface p-6 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            ⚙️ QNX Configuration Validator
           </h1>
-          <p className="text-xs text-ink-secondary">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             Inspect project Makefiles, target architectures, include/library
             directories, and QNX SDP 8.0 environment alignment without modifying
             your files.
@@ -87,7 +87,7 @@ export function ConfigurationWorkspace() {
           disabled={!selectedProjectId || validating}
           onClick={() => void handleValidate()}
         >
-          <ShieldCheck className="h-3.5 w-3.5" />
+          <ShieldCheck className="h-4 w-4" />
           {validating ? "Validating..." : "Run Validation"}
         </Button>
       </section>
@@ -102,9 +102,9 @@ export function ConfigurationWorkspace() {
               actions={
                 <Link
                   href="/projects"
-                  className="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover"
+                  className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover"
                 >
-                  Go to Projects
+                  📁 Go to Projects
                 </Link>
               }
             />
@@ -113,8 +113,8 @@ export function ConfigurationWorkspace() {
       ) : (
         <>
           <Card>
-            <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-              <label className="text-xs font-medium text-ink shrink-0">
+            <CardContent className="flex flex-col gap-3.5 p-5 sm:flex-row sm:items-center">
+              <label className="text-sm font-semibold text-ink shrink-0">
                 Project to Validate:
               </label>
               <select
@@ -124,7 +124,7 @@ export function ConfigurationWorkspace() {
                   setSelectedProjectId(e.target.value);
                   setReport(null);
                 }}
-                className="h-9 flex-1 rounded-lg border border-border-subtle bg-canvas px-3 text-xs text-ink focus:border-accent focus:outline-none"
+                className="h-10 flex-1 rounded-lg border border-border-subtle bg-canvas px-3.5 text-sm text-ink focus:border-accent focus:outline-none"
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -145,7 +145,7 @@ export function ConfigurationWorkspace() {
                   actions={
                     <Button
                       variant="primary"
-                      size="sm"
+                      size="md"
                       disabled={validating}
                       onClick={() => void handleValidate()}
                     >
@@ -157,67 +157,67 @@ export function ConfigurationWorkspace() {
             </Card>
           ) : (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <Card>
-                  <CardContent className="flex items-center justify-between p-4">
+                  <CardContent className="flex items-center justify-between p-5">
                     <div>
-                      <div className="text-xs text-ink-secondary">
-                        Passed Checks
+                      <div className="text-sm text-ink-secondary">
+                        ✅ Passed Checks
                       </div>
-                      <div className="mt-1 text-2xl font-semibold text-success tabular-nums">
+                      <div className="mt-1.5 text-3xl font-bold text-success tabular-nums">
                         {report.summary.passed}
                       </div>
                     </div>
-                    <CheckCircle2 className="h-5 w-5 text-success" />
+                    <CheckCircle2 className="h-6 w-6 text-success" />
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="flex items-center justify-between p-4">
+                  <CardContent className="flex items-center justify-between p-5">
                     <div>
-                      <div className="text-xs text-ink-secondary">Warnings</div>
-                      <div className="mt-1 text-2xl font-semibold text-warning tabular-nums">
+                      <div className="text-sm text-ink-secondary">⚠️ Warnings</div>
+                      <div className="mt-1.5 text-3xl font-bold text-warning tabular-nums">
                         {report.summary.warnings}
                       </div>
                     </div>
-                    <AlertTriangle className="h-5 w-5 text-warning" />
+                    <AlertTriangle className="h-6 w-6 text-warning" />
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="flex items-center justify-between p-4">
+                  <CardContent className="flex items-center justify-between p-5">
                     <div>
-                      <div className="text-xs text-ink-secondary">Errors</div>
-                      <div className="mt-1 text-2xl font-semibold text-error tabular-nums">
+                      <div className="text-sm text-ink-secondary">❌ Errors</div>
+                      <div className="mt-1.5 text-3xl font-bold text-error tabular-nums">
                         {report.summary.errors}
                       </div>
                     </div>
-                    <XCircle className="h-5 w-5 text-error" />
+                    <XCircle className="h-6 w-6 text-error" />
                   </CardContent>
                 </Card>
               </div>
 
               <Card>
                 <CardHeader>
-                  <div className="space-y-0.5">
-                    <CardTitle>Validation Findings — {report.projectName}</CardTitle>
+                  <div className="space-y-1">
+                    <CardTitle>🩺 Validation Findings — {report.projectName}</CardTitle>
                     <CardDescription>
                       Validated at {report.validatedAt} (read-only inspection)
                     </CardDescription>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-3">
+                <CardContent className="space-y-3.5">
                   {report.checks.map((check) => (
                     <div
                       key={check.id}
-                      className="rounded-lg border border-border-subtle bg-elevated/35 p-3.5 text-xs space-y-1.5"
+                      className="rounded-xl border border-border-subtle bg-elevated/35 p-4 text-sm space-y-2"
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="flex items-center gap-2 font-semibold text-ink">
                           {check.status === "pass" ? (
-                            <CheckCircle2 className="h-4 w-4 text-success" />
+                            <CheckCircle2 className="h-4.5 w-4.5 text-success" />
                           ) : check.status === "warn" ? (
-                            <AlertTriangle className="h-4 w-4 text-warning" />
+                            <AlertTriangle className="h-4.5 w-4.5 text-warning" />
                           ) : (
-                            <XCircle className="h-4 w-4 text-error" />
+                            <XCircle className="h-4.5 w-4.5 text-error" />
                           )}
                           {check.title}
                         </span>
@@ -230,12 +230,18 @@ export function ConfigurationWorkspace() {
                               : "error"
                           }
                         >
-                          {check.status}
+                          {check.status === "pass"
+                            ? "✅ pass"
+                            : check.status === "warn"
+                            ? "⚠️ warn"
+                            : "❌ fail"}
                         </Badge>
                       </div>
-                      <p className="text-ink-secondary">{check.explanation}</p>
+                      <p className="text-ink-secondary leading-relaxed">
+                        {check.explanation}
+                      </p>
                       {check.suggestedCorrection ? (
-                        <p className="rounded border border-border-subtle bg-surface px-2.5 py-1.5 text-ink">
+                        <p className="rounded-lg border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink">
                           <strong>Suggested Correction:</strong>{" "}
                           {check.suggestedCorrection}
                         </p>

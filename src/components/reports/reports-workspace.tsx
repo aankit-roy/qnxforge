@@ -46,13 +46,13 @@ export function ReportsWorkspace() {
   }, []);
 
   return (
-    <div className="space-y-6">
-      <section className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            Reports & Build Analytics
+    <div className="space-y-7">
+      <section className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface p-6 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            📊 Reports & Build Analytics
           </h1>
-          <p className="text-xs text-ink-secondary">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             Real build outcome trends from SQLite and exportable build /
             diagnostic reports.
           </p>
@@ -60,30 +60,30 @@ export function ReportsWorkspace() {
 
         <Link
           href="/history"
-          className="inline-flex h-8 items-center rounded-lg border border-border-subtle px-3 text-xs font-medium text-ink hover:bg-elevated"
+          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border-subtle px-4 text-sm font-medium text-ink hover:bg-elevated transition-colors"
         >
-          View Build History
+          🕒 View Build History
         </Link>
       </section>
 
       <Card>
         <CardHeader>
-          <div className="space-y-0.5">
-            <CardTitle>Build Outcome Trend</CardTitle>
+          <div className="space-y-1">
+            <CardTitle>📈 Build Outcome Trend</CardTitle>
             <CardDescription>
               Daily successful vs. failed QNX builds recorded in SQLite
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent>
-          <BuildAnalyticsChart series={series} height={240} />
+          <BuildAnalyticsChart series={series} height={260} />
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <div className="space-y-0.5">
-            <CardTitle>Exportable Build Reports</CardTitle>
+          <div className="space-y-1">
+            <CardTitle>📦 Exportable Build Reports</CardTitle>
             <CardDescription>
               Download Markdown summary, structured JSON report, or raw compiler
               log
@@ -98,51 +98,51 @@ export function ReportsWorkspace() {
               description="Run a build in Build Center to generate exportable build and diagnostic reports."
             />
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-border-subtle">
-              <table className="w-full min-w-[660px] border-collapse text-left text-xs">
+            <div className="overflow-x-auto rounded-xl border border-border-subtle">
+              <table className="w-full min-w-[700px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border-subtle bg-elevated/50 text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
-                    <th className="px-4 py-2.5">Status</th>
-                    <th className="px-4 py-2.5">Project</th>
-                    <th className="px-4 py-2.5">Target</th>
-                    <th className="px-4 py-2.5">Timestamp</th>
-                    <th className="px-4 py-2.5 text-right">Exports</th>
+                  <tr className="border-b border-border-subtle bg-elevated/50 text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3">Project</th>
+                    <th className="px-4 py-3">Target</th>
+                    <th className="px-4 py-3">Timestamp</th>
+                    <th className="px-4 py-3 text-right">Exports</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border-subtle">
                   {builds.map((b) => (
-                    <tr key={b.id} className="hover:bg-elevated/30">
-                      <td className="px-4 py-3">
+                    <tr key={b.id} className="hover:bg-elevated/30 transition-colors">
+                      <td className="px-4 py-3.5">
                         <BuildStatusBadge status={b.status} />
                       </td>
-                      <td className="px-4 py-3 font-medium text-ink">
+                      <td className="px-4 py-3.5 font-medium text-ink">
                         {b.projectName}
                       </td>
-                      <td className="px-4 py-3 font-mono text-[11px] text-ink-secondary">
+                      <td className="px-4 py-3.5 font-mono text-xs text-ink-secondary">
                         {b.targetVariant ?? "—"}
                       </td>
-                      <td className="px-4 py-3 font-mono text-[11px] text-ink-secondary">
+                      <td className="px-4 py-3.5 font-mono text-xs text-ink-secondary">
                         {b.startedAt}
                       </td>
-                      <td className="px-4 py-3 text-right">
-                        <div className="inline-flex items-center gap-1.5">
+                      <td className="px-4 py-3.5 text-right">
+                        <div className="inline-flex items-center gap-2">
                           <a
                             href={`/api/reports/${encodeURIComponent(b.id)}?format=markdown`}
-                            className="inline-flex h-7 items-center gap-1 rounded-md border border-border-subtle px-2.5 text-xs font-medium text-ink hover:bg-elevated"
+                            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-border-subtle px-3 text-xs font-medium text-ink hover:bg-elevated transition-colors"
                           >
                             <FileText className="h-3.5 w-3.5" />
                             Markdown
                           </a>
                           <a
                             href={`/api/reports/${encodeURIComponent(b.id)}?format=json`}
-                            className="inline-flex h-7 items-center gap-1 rounded-md border border-border-subtle px-2.5 text-xs font-medium text-ink hover:bg-elevated"
+                            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-border-subtle px-3 text-xs font-medium text-ink hover:bg-elevated transition-colors"
                           >
                             <FileJson className="h-3.5 w-3.5" />
                             JSON
                           </a>
                           <a
                             href={`/api/builds/${encodeURIComponent(b.id)}/download`}
-                            className="inline-flex h-7 items-center gap-1 rounded-md border border-border-subtle px-2.5 text-xs font-medium text-ink hover:bg-elevated"
+                            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-border-subtle px-3 text-xs font-medium text-ink hover:bg-elevated transition-colors"
                           >
                             <Download className="h-3.5 w-3.5" />
                             .log

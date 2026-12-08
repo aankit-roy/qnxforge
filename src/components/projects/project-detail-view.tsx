@@ -20,6 +20,7 @@ import {
   Stethoscope,
   Trash2,
 } from "lucide-react";
+import { BuildStatusBadge } from "@/components/builds/build-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,16 +65,16 @@ function FileTreeList({
   depth?: number;
 }) {
   return (
-    <ul className="space-y-0.5">
+    <ul className="space-y-1">
       {nodes.map((node) => {
         if (node.kind === "directory") {
           return (
             <li key={node.relativePath}>
               <div
-                className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-ink-secondary"
-                style={{ paddingLeft: `${depth * 12 + 8}px` }}
+                className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-secondary"
+                style={{ paddingLeft: `${depth * 14 + 10}px` }}
               >
-                <Folder className="h-3.5 w-3.5 shrink-0 text-accent" />
+                <Folder className="h-4 w-4 shrink-0 text-accent" />
                 <span className="truncate">{node.name}</span>
               </div>
               {node.children && node.children.length > 0 ? (
@@ -94,14 +95,14 @@ function FileTreeList({
             <button
               type="button"
               onClick={() => onSelectFile(node.relativePath)}
-              style={{ paddingLeft: `${depth * 12 + 8}px` }}
-              className={`flex w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left text-xs transition-colors cursor-pointer ${
+              style={{ paddingLeft: `${depth * 14 + 10}px` }}
+              className={`flex w-full items-center gap-2 rounded-lg py-1.5 pr-2.5 text-left text-sm transition-colors cursor-pointer ${
                 active
                   ? "bg-accent/15 text-accent font-medium"
-                  : "text-ink-secondary hover:bg-elevated/70 hover:text-ink"
+                  : "text-ink-secondary hover:bg-elevated/75 hover:text-ink"
               }`}
             >
-              <FileCode2 className="h-3.5 w-3.5 shrink-0" />
+              <FileCode2 className="h-4 w-4 shrink-0" />
               <span className="truncate">{node.name}</span>
             </button>
           </li>
@@ -276,9 +277,9 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
 
   if (loading) {
     return (
-      <div className="space-y-4">
-        <Skeleton className="h-24 w-full rounded-xl" />
-        <Skeleton className="h-80 w-full rounded-xl" />
+      <div className="space-y-5">
+        <Skeleton className="h-28 w-full rounded-2xl" />
+        <Skeleton className="h-84 w-full rounded-2xl" />
       </div>
     );
   }
@@ -294,9 +295,9 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
             actions={
               <Link
                 href="/projects"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle px-3 text-xs font-medium text-ink hover:bg-elevated"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-subtle px-4 text-sm font-medium text-ink hover:bg-elevated"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
+                <ArrowLeft className="h-4 w-4" />
                 Back to Projects
               </Link>
             }
@@ -307,46 +308,46 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Breadcrumb & Project Header */}
-      <div className="space-y-3 rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)]">
-        <div className="flex items-center gap-1.5 text-xs text-ink-secondary">
+      <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-6 shadow-[var(--shadow-card)]">
+        <div className="flex items-center gap-1.5 text-sm text-ink-secondary">
           <Link href="/projects" className="hover:text-ink">
-            Projects
+            📁 Projects
           </Link>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <span className="font-medium text-ink">{project.name}</span>
+          <ChevronRight className="h-4 w-4" />
+          <span className="font-semibold text-ink">{project.name}</span>
         </div>
 
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5 min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-semibold tracking-tight text-ink">
-                {project.name}
+          <div className="space-y-2 min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl font-bold tracking-tight text-ink">
+                📦 {project.name}
               </h1>
               <Badge tone="accent">{project.targetArchitecture}</Badge>
               <Badge tone="neutral">{project.projectType}</Badge>
               <Badge tone="neutral">{project.buildProfile}</Badge>
             </div>
-            <p className="truncate font-mono text-xs text-ink-secondary">
+            <p className="truncate font-mono text-sm text-ink-secondary">
               {project.directory}
             </p>
             {project.description ? (
-              <p className="text-xs text-ink-secondary">{project.description}</p>
+              <p className="text-sm text-ink-secondary">{project.description}</p>
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Button variant="outline" size="sm" onClick={loadProject}>
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh
             </Button>
             <Link
               href="/build-center"
-              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
             >
-              <Hammer className="h-3.5 w-3.5" />
-              Build Center
+              <Hammer className="h-4 w-4" />
+              ⚡ Build Center
             </Link>
             <Button
               variant="danger"
@@ -360,7 +361,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap gap-1 border-t border-border-subtle pt-3">
+        <div className="flex flex-wrap gap-1.5 border-t border-border-subtle pt-4">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -369,13 +370,13 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? "bg-accent/12 text-accent border border-accent/25"
-                    : "text-ink-secondary hover:bg-elevated/70 hover:text-ink border border-transparent"
+                    ? "bg-accent/14 text-accent border border-accent/25"
+                    : "text-ink-secondary hover:bg-elevated/75 hover:text-ink border border-transparent"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-4 w-4" />
                 {tab.label}
               </button>
             );
@@ -394,10 +395,12 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
                   project.directoryCheck.isValidCandidate ? "success" : "warning"
                 }
               >
-                {project.directoryCheck.exists ? "Accessible" : "Missing on Disk"}
+                {project.directoryCheck.exists
+                  ? "✅ Accessible"
+                  : "❌ Missing on Disk"}
               </Badge>
             </CardHeader>
-            <CardContent className="space-y-3 text-xs">
+            <CardContent className="space-y-3 text-sm">
               {[
                 {
                   label: "Directory Exists",
@@ -418,13 +421,13 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between rounded-lg border border-border-subtle bg-elevated/35 px-3.5 py-2"
+                  className="flex items-center justify-between rounded-xl border border-border-subtle bg-elevated/35 px-4 py-3"
                 >
                   <span className="text-ink">{item.label}</span>
                   <span className="flex items-center gap-1.5 font-medium">
                     {item.ok ? (
                       <>
-                        <CheckCircle2 className="h-3.5 w-3.5 text-success" />
+                        <CheckCircle2 className="h-4 w-4 text-success" />
                         <span className="text-success">Yes</span>
                       </>
                     ) : (
@@ -441,25 +444,36 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
               <CardTitle>Workspace Summary</CardTitle>
               <CardDescription>Persisted SQLite project metadata</CardDescription>
             </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
-                <div className="text-ink-secondary">Recorded Builds</div>
-                <div className="mt-1 text-lg font-semibold tabular-nums text-ink">
+            <CardContent className="grid grid-cols-2 gap-4 text-sm">
+              <div className="rounded-xl border border-border-subtle bg-elevated/35 p-4">
+                <div className="text-xs text-ink-secondary">Recorded Builds</div>
+                <div className="mt-1 text-2xl font-bold tabular-nums text-ink">
                   {project.buildCount}
                 </div>
               </div>
-              <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
-                <div className="text-ink-secondary">Target Architecture</div>
-                <div className="mt-1 font-mono text-sm font-semibold text-ink">
+              <div className="rounded-xl border border-border-subtle bg-elevated/35 p-4">
+                <div className="text-xs text-ink-secondary">
+                  Target Architecture
+                </div>
+                <div className="mt-1 font-mono text-lg font-semibold text-ink">
                   {project.targetArchitecture}
                 </div>
               </div>
-              <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3 col-span-2">
-                <div className="text-ink-secondary">Last Build Status</div>
-                <div className="mt-1 text-sm font-medium text-ink">
-                  {project.lastBuild
-                    ? `${project.lastBuild.status} (exit ${project.lastBuild.exitCode ?? "—"})`
-                    : "No builds executed yet (Build Center arrives in Phase 4)"}
+              <div className="rounded-xl border border-border-subtle bg-elevated/35 p-4 col-span-2">
+                <div className="text-xs text-ink-secondary">
+                  Last Build Status
+                </div>
+                <div className="mt-2 font-medium text-ink">
+                  {project.lastBuild ? (
+                    <div className="flex items-center gap-3">
+                      <BuildStatusBadge status={project.lastBuild.status} />
+                      <span className="font-mono text-sm text-ink-secondary">
+                        exit {project.lastBuild.exitCode ?? "—"}
+                      </span>
+                    </div>
+                  ) : (
+                    "No builds executed yet"
+                  )}
                 </div>
               </div>
             </CardContent>
@@ -470,7 +484,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
       {activeTab === "files" ? (
         <Card>
           <CardHeader>
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               <CardTitle>Project Files</CardTitle>
               <CardDescription>
                 Read-only file explorer strictly scoped to {project.directory}
@@ -483,7 +497,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
           </CardHeader>
           <CardContent>
             {filesLoading ? (
-              <Skeleton className="h-72 w-full" />
+              <Skeleton className="h-80 w-full" />
             ) : filesTree.length === 0 ? (
               <EmptyState
                 icon={FolderOpen}
@@ -491,23 +505,23 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
                 description="Verify that the registered Windows directory exists and contains source or build files."
               />
             ) : (
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
-                <div className="max-h-[460px] overflow-y-auto rounded-lg border border-border-subtle bg-elevated/30 p-2 lg:col-span-1">
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-4">
+                <div className="max-h-[520px] overflow-y-auto rounded-xl border border-border-subtle bg-elevated/30 p-3 lg:col-span-1">
                   <FileTreeList
                     nodes={filesTree}
                     selectedPath={selectedFile}
                     onSelectFile={(p) => void handleSelectFile(p)}
                   />
                 </div>
-                <div className="space-y-2 lg:col-span-3">
-                  <div className="flex items-center justify-between rounded-lg border border-border-subtle bg-elevated/35 px-3 py-1.5 text-xs">
+                <div className="space-y-3 lg:col-span-3">
+                  <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-elevated/35 px-4 py-2 text-sm">
                     <span className="font-mono text-ink">
                       {selectedFile ?? "Select a file"}
                     </span>
                     <Badge tone="neutral">Read-Only Inspector</Badge>
                   </div>
                   {fileContentLoading ? (
-                    <Skeleton className="h-[460px] w-full" />
+                    <Skeleton className="h-[520px] w-full" />
                   ) : fileError ? (
                     <EmptyState
                       icon={AlertCircle}
@@ -518,6 +532,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
                     <MonacoCodeViewer
                       filePath={selectedFile}
                       content={fileContent}
+                      height="520px"
                     />
                   ) : null}
                 </div>
@@ -530,7 +545,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
       {activeTab === "config" ? (
         <Card>
           <CardHeader>
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               <CardTitle>Build Configuration</CardTitle>
               <CardDescription>
                 Stored QNX compiler target and flag configuration snapshot
@@ -538,16 +553,16 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
             </div>
             <Link
               href="/configuration"
-              className="text-xs font-medium text-accent hover:underline"
+              className="text-sm font-medium text-accent hover:underline"
             >
-              Configuration Validator (Phase 5) →
+              Open Configuration Validator →
             </Link>
           </CardHeader>
           <CardContent>
             <MonacoCodeViewer
               filePath="qnxforge.config.json"
               content={project.configurationJson}
-              height="300px"
+              height="340px"
             />
           </CardContent>
         </Card>
@@ -563,28 +578,30 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
               <EmptyState
                 icon={Hammer}
                 title="No builds recorded for this project"
-                description="Once the local Windows QNX agent (Phase 3) and Build Center (Phase 4) are connected, every real qcc/make build will appear here."
+                description="Run a build in Build Center to persist exit codes, durations, and logs."
               />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-border-subtle text-ink-secondary">
-                      <th className="py-2 pr-4">Status</th>
-                      <th className="py-2 pr-4">Profile</th>
-                      <th className="py-2 pr-4">Exit Code</th>
-                      <th className="py-2 pr-4">Started</th>
+                    <tr className="border-b border-border-subtle text-xs font-semibold uppercase text-ink-secondary">
+                      <th className="py-3 pr-4">Status</th>
+                      <th className="py-3 pr-4">Profile</th>
+                      <th className="py-3 pr-4">Exit Code</th>
+                      <th className="py-3 pr-4">Started</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-subtle">
                     {project.recentBuilds.map((build) => (
                       <tr key={build.id}>
-                        <td className="py-2 pr-4 font-medium">{build.status}</td>
-                        <td className="py-2 pr-4">{build.buildProfile}</td>
-                        <td className="py-2 pr-4 font-mono">
+                        <td className="py-3 pr-4 font-medium">
+                          <BuildStatusBadge status={build.status} />
+                        </td>
+                        <td className="py-3 pr-4">{build.buildProfile}</td>
+                        <td className="py-3 pr-4 font-mono">
                           {build.exitCode ?? "—"}
                         </td>
-                        <td className="py-2 pr-4 font-mono">
+                        <td className="py-3 pr-4 font-mono text-xs text-ink-secondary">
                           {build.startedAt}
                         </td>
                       </tr>
@@ -610,11 +627,11 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
                 description="Parsed qcc errors, warnings, and missing-header findings will populate here after a build runs."
               />
             ) : (
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-2.5 text-sm">
                 {project.recentDiagnostics.map((d) => (
                   <li
                     key={d.id}
-                    className="rounded-lg border border-border-subtle bg-elevated/40 p-3"
+                    className="rounded-xl border border-border-subtle bg-elevated/40 p-4"
                   >
                     <span className="font-semibold">{d.severity}:</span>{" "}
                     {d.message}
@@ -631,18 +648,18 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
           <CardHeader>
             <CardTitle>Recent Activity</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2 text-xs">
-            <div className="flex items-center justify-between rounded-lg border border-border-subtle bg-elevated/35 px-3.5 py-2.5">
+          <CardContent className="space-y-3 text-sm">
+            <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-elevated/35 px-4 py-3">
               <span className="text-ink">
                 Project registered in QNXForge SQLite workspace
               </span>
-              <span className="font-mono text-ink-secondary">
+              <span className="font-mono text-xs text-ink-secondary">
                 {project.createdAt}
               </span>
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-border-subtle bg-elevated/35 px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-elevated/35 px-4 py-3">
               <span className="text-ink">Last metadata update</span>
-              <span className="font-mono text-ink-secondary">
+              <span className="font-mono text-xs text-ink-secondary">
                 {project.updatedAt}
               </span>
             </div>

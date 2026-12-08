@@ -119,27 +119,27 @@ export function CompilerTerminalViewer({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border-subtle bg-terminal text-slate-100 shadow-[var(--shadow-card)]">
+    <div className="overflow-hidden rounded-2xl border border-border-subtle bg-terminal text-slate-100 shadow-[var(--shadow-card)]">
       {/* Terminal Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-950/80 px-3.5 py-2.5">
-        <div className="flex items-center gap-2 text-xs">
-          <Terminal className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-          <span className="font-medium text-slate-200">Compiler Output</span>
-          <span className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[11px] text-slate-300 tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 bg-slate-950/85 px-4 py-3">
+        <div className="flex items-center gap-2.5 text-sm">
+          <Terminal className="h-4 w-4 text-accent" aria-hidden="true" />
+          <span className="font-semibold text-slate-100">🖥️ Compiler Output</span>
+          <span className="rounded-md bg-slate-800/90 px-2 py-0.5 font-mono text-xs text-slate-300 tabular-nums">
             {logs.length} lines
           </span>
           {isRunning ? (
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
               Streaming
             </span>
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
             />
             <input
@@ -148,11 +148,11 @@ export function CompilerTerminalViewer({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search output..."
               aria-label="Search compiler output"
-              className="h-7 w-40 rounded-md border border-slate-700 bg-slate-900 pl-7 pr-2 text-[11px] text-slate-100 placeholder:text-slate-500 focus:border-accent focus:outline-none sm:w-48"
+              className="h-8.5 w-44 rounded-lg border border-slate-700 bg-slate-900 pl-8 pr-2.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-accent focus:outline-none sm:w-52"
             />
           </div>
           {query ? (
-            <span className="font-mono text-[11px] text-amber-300 tabular-nums">
+            <span className="font-mono text-xs text-amber-300 tabular-nums">
               {matchCount} match{matchCount === 1 ? "" : "es"}
             </span>
           ) : null}
@@ -163,9 +163,9 @@ export function CompilerTerminalViewer({
             size="sm"
             onClick={() => setShowTimestamps((p) => !p)}
             aria-pressed={showTimestamps}
-            className="h-7 border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:bg-slate-800 hover:text-white"
+            className="h-8.5 border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:bg-slate-800 hover:text-white"
           >
-            <Clock className="h-3 w-3" />
+            <Clock className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Time</span>
           </Button>
 
@@ -175,13 +175,13 @@ export function CompilerTerminalViewer({
             size="sm"
             onClick={() => setAutoScroll((p) => !p)}
             aria-pressed={autoScroll}
-            className={`h-7 border ${
+            className={`h-8.5 border ${
               autoScroll
                 ? "border-accent/50 bg-accent/20 text-white"
                 : "border-slate-700/80 bg-slate-900/70 text-slate-300"
             } hover:bg-slate-800 hover:text-white`}
           >
-            <ArrowDownToLine className="h-3 w-3" />
+            <ArrowDownToLine className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Auto-scroll</span>
           </Button>
 
@@ -191,12 +191,12 @@ export function CompilerTerminalViewer({
             size="sm"
             onClick={handleCopy}
             disabled={logs.length === 0}
-            className="h-7 border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:bg-slate-800 hover:text-white"
+            className="h-8.5 border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:bg-slate-800 hover:text-white"
           >
             {copied ? (
-              <Check className="h-3 w-3 text-emerald-400" />
+              <Check className="h-3.5 w-3.5 text-emerald-400" />
             ) : (
-              <Copy className="h-3 w-3" />
+              <Copy className="h-3.5 w-3.5" />
             )}
             <span className="hidden sm:inline">
               {copied ? "Copied" : "Copy"}
@@ -206,9 +206,9 @@ export function CompilerTerminalViewer({
           {buildId ? (
             <a
               href={`/api/builds/${encodeURIComponent(buildId)}/download`}
-              className="inline-flex h-7 items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-900/70 px-2.5 text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-white transition-colors"
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3 text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-white transition-colors"
             >
-              <Download className="h-3 w-3" />
+              <Download className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Download</span>
             </a>
           ) : null}
@@ -220,9 +220,9 @@ export function CompilerTerminalViewer({
               size="sm"
               onClick={onClearView}
               disabled={logs.length === 0}
-              className="h-7 border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:bg-slate-800 hover:text-white"
+              className="h-8.5 border border-slate-700/80 bg-slate-900/70 text-slate-300 hover:bg-slate-800 hover:text-white"
             >
-              <Trash2 className="h-3 w-3" />
+              <Trash2 className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Clear</span>
             </Button>
           ) : null}
@@ -232,15 +232,15 @@ export function CompilerTerminalViewer({
       {/* Terminal Stream Body */}
       <div
         ref={viewportRef}
-        className="h-[420px] overflow-y-auto overflow-x-auto p-3 font-mono text-[12px] leading-5"
+        className="h-[460px] overflow-y-auto overflow-x-auto p-4 font-mono text-[13px] leading-6"
       >
         {logs.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center text-slate-400">
-            <Terminal className="mb-2 h-6 w-6 text-slate-500" />
-            <p className="text-xs font-medium text-slate-300">
+            <Terminal className="mb-3 h-8 w-8 text-slate-500" />
+            <p className="text-sm font-medium text-slate-200">
               Awaiting compiler output
             </p>
-            <p className="mt-1 max-w-md text-[11px] text-slate-500">
+            <p className="mt-1.5 max-w-md text-xs text-slate-400">
               Start a build to capture real stdout and stderr directly from your
               local QNX SDP 8.0 toolchain.
             </p>
@@ -255,20 +255,20 @@ export function CompilerTerminalViewer({
               return (
                 <div
                   key={line.seq}
-                  className={`flex items-start gap-2.5 rounded-xs px-2 py-0.5 whitespace-pre-wrap break-all ${
+                  className={`flex items-start gap-3 rounded-xs px-2.5 py-0.5 whitespace-pre-wrap break-all ${
                     style.rowClass
                   } ${matchesSearch ? "ring-1 ring-amber-400/70 bg-amber-500/15" : ""}`}
                 >
-                  <span className="w-7 shrink-0 select-none text-right text-[10px] text-slate-500 tabular-nums">
+                  <span className="w-8 shrink-0 select-none text-right text-[11px] text-slate-500 tabular-nums">
                     {line.seq}
                   </span>
                   {showTimestamps ? (
-                    <span className="shrink-0 select-none text-[10px] text-slate-500 tabular-nums">
+                    <span className="shrink-0 select-none text-[11px] text-slate-500 tabular-nums">
                       {formatTimeOnly(line.timestamp)}
                     </span>
                   ) : null}
                   <span
-                    className={`w-12 shrink-0 select-none text-[10px] font-semibold ${style.tagClass}`}
+                    className={`w-13 shrink-0 select-none text-[11px] font-semibold ${style.tagClass}`}
                   >
                     {style.tagText}
                   </span>

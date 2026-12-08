@@ -22,7 +22,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       role="group"
       aria-label="Theme preference"
       className={cn(
-        "inline-flex items-center rounded-lg border border-border-subtle bg-elevated/60 p-0.5",
+        "inline-flex items-center rounded-xl border border-border-subtle bg-elevated/60 p-1",
         className
       )}
     >
@@ -37,7 +37,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             aria-pressed={active}
             title={`${option.label} theme`}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+              "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
               active
                 ? "bg-surface text-ink shadow-xs border border-border-subtle"
                 : "text-ink-secondary hover:text-ink border border-transparent"

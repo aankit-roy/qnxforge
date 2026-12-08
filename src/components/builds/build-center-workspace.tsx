@@ -386,17 +386,17 @@ export function BuildCenterWorkspace() {
     !isRunning;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Header */}
-      <section className="flex flex-col gap-4 rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)] lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-semibold tracking-tight text-ink">
-              Build Center
+      <section className="flex flex-col gap-5 rounded-2xl border border-border-subtle bg-surface p-6 shadow-[var(--shadow-card)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              ⚡ Build Center
             </h1>
             <AgentStatusBadge state={agentStatus.state} />
           </div>
-          <p className="text-xs text-ink-secondary">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             Configure QNX SDP 8.0 target variants, execute real{" "}
             <code className="font-mono text-ink">make</code> /{" "}
             <code className="font-mono text-ink">qcc</code> builds, and stream
@@ -404,14 +404,14 @@ export function BuildCenterWorkspace() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Button
             variant="primary"
             size="md"
             disabled={!canBuild}
             onClick={() => void handleTriggerBuild("build")}
           >
-            <Play className="h-3.5 w-3.5" />
+            <Play className="h-4 w-4" />
             {starting ? "Starting..." : "Start Build"}
           </Button>
           <Button
@@ -420,7 +420,7 @@ export function BuildCenterWorkspace() {
             disabled={!canBuild}
             onClick={() => void handleTriggerBuild("rebuild")}
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-4 w-4" />
             Rebuild
           </Button>
           <Button
@@ -429,7 +429,7 @@ export function BuildCenterWorkspace() {
             disabled={!canBuild}
             onClick={() => void handleTriggerBuild("clean")}
           >
-            <Trash className="h-3.5 w-3.5" />
+            <Trash className="h-4 w-4" />
             Clean
           </Button>
           <Button
@@ -438,7 +438,7 @@ export function BuildCenterWorkspace() {
             disabled={!isRunning || cancelling}
             onClick={() => void handleCancelBuild()}
           >
-            <Square className="h-3.5 w-3.5" />
+            <Square className="h-4 w-4" />
             {cancelling ? "Cancelling..." : "Cancel"}
           </Button>
         </div>
@@ -446,12 +446,12 @@ export function BuildCenterWorkspace() {
 
       {/* Pre-flight Alerts */}
       {agentStatus.state !== "connected_qnx" ? (
-        <div className="flex flex-col gap-2 rounded-xl border border-warning/30 bg-warning/10 p-4 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-2.5">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
-            <div>
+        <div className="flex flex-col gap-3 rounded-2xl border border-warning/35 bg-warning/10 p-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
+            <div className="space-y-0.5">
               <p className="font-semibold text-ink">
-                QNX SDP 8.0 Toolchain Not Connected
+                ⚠️ QNX SDP 8.0 Toolchain Not Connected
               </p>
               <p className="text-ink-secondary">
                 Builds are disabled until the authenticated local Windows agent
@@ -461,16 +461,16 @@ export function BuildCenterWorkspace() {
           </div>
           <Link
             href="/environment"
-            className="inline-flex h-8 shrink-0 items-center rounded-lg border border-border-subtle bg-surface px-3 font-medium text-ink hover:bg-elevated"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-4 text-sm font-medium text-ink hover:bg-elevated transition-colors"
           >
-            Open QNX Environment
+            🔌 Open QNX Environment
           </Link>
         </div>
       ) : null}
 
       {actionError ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-error/30 bg-error/10 px-4 py-3 text-xs text-error">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+        <div className="flex items-start gap-3 rounded-2xl border border-error/35 bg-error/10 px-5 py-4 text-sm text-error">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           <span>{actionError}</span>
         </div>
       ) : null}
@@ -479,17 +479,17 @@ export function BuildCenterWorkspace() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader>
-            <div className="flex items-center gap-2">
-              <Hammer className="h-4 w-4 text-accent" />
-              <CardTitle>Build Configuration</CardTitle>
+            <div className="flex items-center gap-2.5">
+              <Hammer className="h-4.5 w-4.5 text-accent" />
+              <CardTitle>🛠️ Build Configuration</CardTitle>
             </div>
             {selectedProject ? (
-              <span className="truncate font-mono text-[11px] text-ink-secondary max-w-xs">
+              <span className="max-w-xs truncate font-mono text-xs text-ink-secondary">
                 {selectedProject.directory}
               </span>
             ) : null}
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-5">
             {projects.length === 0 ? (
               <EmptyState
                 icon={FolderGit2}
@@ -498,23 +498,23 @@ export function BuildCenterWorkspace() {
                 actions={
                   <Link
                     href="/projects"
-                    className="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover"
+                    className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover"
                   >
-                    Go to Projects
+                    📁 Go to Projects
                   </Link>
                 }
               />
             ) : (
               <>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <label className="space-y-1 sm:col-span-2">
-                    <span className="text-[11px] font-medium text-ink">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <label className="space-y-1.5 sm:col-span-2">
+                    <span className="text-xs font-semibold text-ink">
                       QNX Project
                     </span>
                     <select
                       value={selectedProjectId}
                       onChange={(e) => setSelectedProjectId(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink focus:border-accent focus:outline-none"
                     >
                       {projects.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -524,14 +524,14 @@ export function BuildCenterWorkspace() {
                     </select>
                   </label>
 
-                  <label className="space-y-1">
-                    <span className="text-[11px] font-medium text-ink">
+                  <label className="space-y-1.5">
+                    <span className="text-xs font-semibold text-ink">
                       Build Mode
                     </span>
                     <select
                       value={mode}
                       onChange={(e) => setMode(e.target.value as BuildMode)}
-                      className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink focus:border-accent focus:outline-none"
                     >
                       <option value="make">QNX Make (Makefile)</option>
                       <option value="qcc">Direct qcc (C)</option>
@@ -539,8 +539,8 @@ export function BuildCenterWorkspace() {
                     </select>
                   </label>
 
-                  <label className="space-y-1">
-                    <span className="text-[11px] font-medium text-ink">
+                  <label className="space-y-1.5">
+                    <span className="text-xs font-semibold text-ink">
                       Build Profile
                     </span>
                     <select
@@ -550,22 +550,22 @@ export function BuildCenterWorkspace() {
                           e.target.value as "debug" | "release"
                         )
                       }
-                      className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink focus:border-accent focus:outline-none"
                     >
                       <option value="debug">debug</option>
                       <option value="release">release</option>
                     </select>
                   </label>
 
-                  <label className="space-y-1 sm:col-span-3">
-                    <span className="text-[11px] font-medium text-ink">
+                  <label className="space-y-1.5 sm:col-span-3">
+                    <span className="text-xs font-semibold text-ink">
                       Verified qcc -V Target Variant
                     </span>
                     <select
                       value={effectiveTargetVariant}
                       onChange={(e) => setTargetVariant(e.target.value)}
                       disabled={verifiedTargets.length === 0}
-                      className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 font-mono text-xs text-ink focus:border-accent focus:outline-none disabled:opacity-60"
+                      className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-sm text-ink focus:border-accent focus:outline-none disabled:opacity-60"
                     >
                       {verifiedTargets.length === 0 ? (
                         <option value="">
@@ -582,8 +582,8 @@ export function BuildCenterWorkspace() {
                     </select>
                   </label>
 
-                  <label className="space-y-1">
-                    <span className="text-[11px] font-medium text-ink">
+                  <label className="space-y-1.5">
+                    <span className="text-xs font-semibold text-ink">
                       Timeout (sec)
                     </span>
                     <input
@@ -596,17 +596,17 @@ export function BuildCenterWorkspace() {
                           Math.min(600, Math.max(5, Number(e.target.value) || 120))
                         )
                       }
-                      className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink focus:border-accent focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-sm text-ink focus:border-accent focus:outline-none"
                     />
                   </label>
                 </div>
 
                 {/* Verified Flags */}
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-medium text-ink">
+                <div className="space-y-2">
+                  <span className="text-xs font-semibold text-ink">
                     Verified Compiler Flags
                   </span>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {FLAG_OPTIONS.map((flag) => {
                       const active = selectedFlags.includes(flag);
                       return (
@@ -615,9 +615,9 @@ export function BuildCenterWorkspace() {
                           type="button"
                           onClick={() => toggleFlag(flag)}
                           aria-pressed={active}
-                          className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                          className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
                             active
-                              ? "border-accent/40 bg-accent/15 text-accent font-medium"
+                              ? "border-accent/45 bg-accent/15 text-accent font-semibold"
                               : "border-border-subtle bg-elevated/40 text-ink-secondary hover:text-ink"
                           }`}
                         >
@@ -629,11 +629,11 @@ export function BuildCenterWorkspace() {
                 </div>
 
                 {/* Command Preview */}
-                <div className="rounded-lg border border-border-subtle bg-elevated/40 px-3.5 py-2.5 text-xs">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-ink-secondary">
+                <div className="rounded-xl border border-border-subtle bg-elevated/40 px-4 py-3 text-sm">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                     Sanitized Execution Preview
                   </div>
-                  <code className="mt-1 block break-all font-mono text-ink">
+                  <code className="mt-1.5 block break-all font-mono text-xs text-ink">
                     {commandPreview}
                   </code>
                 </div>
@@ -645,31 +645,31 @@ export function BuildCenterWorkspace() {
         {/* Active Execution Status */}
         <Card>
           <CardHeader>
-            <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-accent-secondary" />
-              <CardTitle>Execution Progress</CardTitle>
+            <div className="flex items-center gap-2.5">
+              <Cpu className="h-4.5 w-4.5 text-accent-secondary" />
+              <CardTitle>📈 Execution Progress</CardTitle>
             </div>
             {activeBuild ? <BuildStatusBadge status={activeBuild.status} /> : null}
           </CardHeader>
-          <CardContent className="space-y-3 text-xs">
+          <CardContent className="space-y-4 text-sm">
             {!activeBuild ? (
               <EmptyState
                 icon={Hammer}
                 title="No active build"
                 description="Select a project and click Start Build, or select a previous build below."
-                className="py-7"
+                className="py-8"
               />
             ) : (
-              <div className="grid grid-cols-2 gap-2.5">
-                <div className="rounded-lg border border-border-subtle bg-elevated/35 p-2.5">
-                  <div className="text-[11px] text-ink-secondary">Project</div>
-                  <div className="mt-0.5 truncate font-medium text-ink">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-border-subtle bg-elevated/35 p-3.5">
+                  <div className="text-xs text-ink-secondary">Project</div>
+                  <div className="mt-1 truncate font-semibold text-ink">
                     {activeBuild.projectName}
                   </div>
                 </div>
-                <div className="rounded-lg border border-border-subtle bg-elevated/35 p-2.5">
-                  <div className="text-[11px] text-ink-secondary">Duration</div>
-                  <div className="mt-0.5 font-mono font-semibold text-ink tabular-nums">
+                <div className="rounded-xl border border-border-subtle bg-elevated/35 p-3.5">
+                  <div className="text-xs text-ink-secondary">Duration</div>
+                  <div className="mt-1 font-mono font-semibold text-ink tabular-nums">
                     {isRunning
                       ? `${(elapsedMs / 1000).toFixed(1)}s`
                       : activeBuild.durationMs != null
@@ -677,23 +677,23 @@ export function BuildCenterWorkspace() {
                       : "—"}
                   </div>
                 </div>
-                <div className="rounded-lg border border-border-subtle bg-elevated/35 p-2.5">
-                  <div className="text-[11px] text-ink-secondary">Exit Code</div>
-                  <div className="mt-0.5 font-mono font-semibold text-ink tabular-nums">
+                <div className="rounded-xl border border-border-subtle bg-elevated/35 p-3.5">
+                  <div className="text-xs text-ink-secondary">Exit Code</div>
+                  <div className="mt-1 font-mono font-semibold text-ink tabular-nums">
                     {activeBuild.exitCode ?? "—"}
                   </div>
                 </div>
-                <div className="rounded-lg border border-border-subtle bg-elevated/35 p-2.5">
-                  <div className="text-[11px] text-ink-secondary">
+                <div className="rounded-xl border border-border-subtle bg-elevated/35 p-3.5">
+                  <div className="text-xs text-ink-secondary">
                     Issues (Err / Warn)
                   </div>
-                  <div className="mt-0.5 font-mono font-semibold text-ink tabular-nums">
+                  <div className="mt-1 font-mono font-semibold text-ink tabular-nums">
                     {activeBuild.errorCount} / {activeBuild.warningCount}
                   </div>
                 </div>
-                <div className="col-span-2 rounded-lg border border-border-subtle bg-elevated/35 p-2.5">
-                  <div className="text-[11px] text-ink-secondary">Target</div>
-                  <div className="mt-0.5 truncate font-mono text-ink">
+                <div className="col-span-2 rounded-xl border border-border-subtle bg-elevated/35 p-3.5">
+                  <div className="text-xs text-ink-secondary">Target</div>
+                  <div className="mt-1 truncate font-mono text-xs text-ink">
                     {activeBuild.targetVariant ?? "—"}
                   </div>
                 </div>
@@ -715,10 +715,10 @@ export function BuildCenterWorkspace() {
       {activeBuild && activeBuild.status === "SUCCESS" ? (
         <Card>
           <CardHeader>
-            <div className="space-y-0.5">
-              <div className="flex items-center gap-2">
-                <Binary className="h-4 w-4 text-accent" />
-                <CardTitle>Compiled QNX ELF & Target Verification</CardTitle>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2.5">
+                <Binary className="h-4.5 w-4.5 text-accent" />
+                <CardTitle>📦 Compiled QNX ELF & Target Verification</CardTitle>
               </div>
               <CardDescription>
                 Inspect generated QNX Neutrino ELF headers and shared libraries
@@ -727,15 +727,15 @@ export function BuildCenterWorkspace() {
             </div>
             <Button
               variant="outline"
-              size="sm"
+              size="md"
               disabled={inspectingArtifact}
               onClick={() => void handleInspectArtifact()}
             >
-              <Binary className="h-3.5 w-3.5" />
+              <Binary className="h-4 w-4" />
               {inspectingArtifact ? "Inspecting..." : "Inspect Compiled ELF"}
             </Button>
           </CardHeader>
-          <CardContent className="space-y-4 text-xs">
+          <CardContent className="space-y-5 text-sm">
             {artifactError ? (
               <p className="text-error">{artifactError}</p>
             ) : !artifactReport ? (
@@ -745,36 +745,36 @@ export function BuildCenterWorkspace() {
                 readiness.
               </p>
             ) : (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
-                    <div className="text-[11px] text-ink-secondary">
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+                  <div className="rounded-xl border border-border-subtle bg-elevated/35 p-4">
+                    <div className="text-xs text-ink-secondary">
                       mkifs Image Tool
                     </div>
-                    <div className="mt-1 font-medium text-ink">
+                    <div className="mt-1 font-semibold text-ink">
                       {artifactReport.mkifsAvailable
-                        ? "Available (QNX SDP 8.0)"
-                        : "Unavailable"}
+                        ? "✅ Available (QNX SDP 8.0)"
+                        : "❌ Unavailable"}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
-                    <div className="text-[11px] text-ink-secondary">
+                  <div className="rounded-xl border border-border-subtle bg-elevated/35 p-4">
+                    <div className="text-xs text-ink-secondary">
                       mkqnximage Script
                     </div>
-                    <div className="mt-1 font-medium text-ink">
+                    <div className="mt-1 font-semibold text-ink">
                       {artifactReport.mkqnximageAvailable
-                        ? "Available"
-                        : "Unavailable"}
+                        ? "✅ Available"
+                        : "❌ Unavailable"}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
-                    <div className="text-[11px] text-ink-secondary">
+                  <div className="rounded-xl border border-border-subtle bg-elevated/35 p-4">
+                    <div className="text-xs text-ink-secondary">
                       QEMU Hypervisor
                     </div>
-                    <div className="mt-1 font-medium text-ink">
+                    <div className="mt-1 font-semibold text-ink">
                       {artifactReport.qemuAvailable
-                        ? "Installed on Windows host"
-                        : "Not installed (install QEMU for VM boot)"}
+                        ? "✅ Installed on Windows host"
+                        : "⚠️ Not installed (install QEMU for VM boot)"}
                     </div>
                   </div>
                 </div>
@@ -785,17 +785,17 @@ export function BuildCenterWorkspace() {
                     <code className="font-mono">build/</code>.
                   </p>
                 ) : (
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     {artifactReport.artifacts.map((art) => (
                       <div
                         key={art.relativePath}
-                        className="rounded-lg border border-border-subtle bg-elevated/35 p-3.5 space-y-2"
+                        className="rounded-xl border border-border-subtle bg-elevated/35 p-4 space-y-2.5"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <code className="font-mono font-semibold text-ink">
+                        <div className="flex flex-wrap items-center justify-between gap-2.5">
+                          <code className="font-mono text-sm font-semibold text-ink">
                             {art.relativePath}
                           </code>
-                          <div className="flex flex-wrap gap-1.5">
+                          <div className="flex flex-wrap gap-2">
                             {art.elfClass ? (
                               <Badge tone="accent">{art.elfClass}</Badge>
                             ) : null}
@@ -808,14 +808,14 @@ export function BuildCenterWorkspace() {
                           </div>
                         </div>
                         {art.sections ? (
-                          <div className="font-mono text-[11px] text-ink-secondary">
+                          <div className="font-mono text-xs text-ink-secondary">
                             Sections: .text={art.sections.text}B · .data=
                             {art.sections.data}B · .bss={art.sections.bss}B ·
                             total={art.sections.dec}B
                           </div>
                         ) : null}
                         {art.neededLibraries.length > 0 ? (
-                          <div className="font-mono text-[11px] text-ink-secondary">
+                          <div className="font-mono text-xs text-ink-secondary">
                             NEEDED: {art.neededLibraries.join(", ")}
                           </div>
                         ) : null}
@@ -832,8 +832,8 @@ export function BuildCenterWorkspace() {
       {/* Recent Builds Strip */}
       <Card>
         <CardHeader>
-          <div className="space-y-0.5">
-            <CardTitle>Recent Build Executions</CardTitle>
+          <div className="space-y-1">
+            <CardTitle>🕒 Recent Build Executions</CardTitle>
             <CardDescription>
               Click any build record to load its captured stdout/stderr log
             </CardDescription>
@@ -853,19 +853,19 @@ export function BuildCenterWorkspace() {
               icon={Hammer}
               title="No builds executed yet"
               description="Run your first build above to persist build status, exit code, and log files."
-              className="py-6"
+              className="py-8"
             />
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-border-subtle">
-              <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+            <div className="overflow-x-auto rounded-xl border border-border-subtle">
+              <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border-subtle bg-elevated/50 text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
-                    <th className="px-3.5 py-2">Status</th>
-                    <th className="px-3.5 py-2">Project</th>
-                    <th className="px-3.5 py-2">Target</th>
-                    <th className="px-3.5 py-2">Exit</th>
-                    <th className="px-3.5 py-2">Duration</th>
-                    <th className="px-3.5 py-2 text-right">Log</th>
+                  <tr className="border-b border-border-subtle bg-elevated/50 text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3">Project</th>
+                    <th className="px-4 py-3">Target</th>
+                    <th className="px-4 py-3">Exit</th>
+                    <th className="px-4 py-3">Duration</th>
+                    <th className="px-4 py-3 text-right">Log</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border-subtle">
@@ -878,24 +878,24 @@ export function BuildCenterWorkspace() {
                           selected ? "bg-accent/10" : "hover:bg-elevated/30"
                         }`}
                       >
-                        <td className="px-3.5 py-2.5">
+                        <td className="px-4 py-3.5">
                           <BuildStatusBadge status={b.status} />
                         </td>
-                        <td className="px-3.5 py-2.5 font-medium text-ink">
+                        <td className="px-4 py-3.5 font-medium text-ink">
                           {b.projectName}
                         </td>
-                        <td className="px-3.5 py-2.5 font-mono text-[11px] text-ink-secondary">
+                        <td className="px-4 py-3.5 font-mono text-xs text-ink-secondary">
                           {b.targetVariant ?? "—"}
                         </td>
-                        <td className="px-3.5 py-2.5 font-mono tabular-nums">
+                        <td className="px-4 py-3.5 font-mono tabular-nums">
                           {b.exitCode ?? "—"}
                         </td>
-                        <td className="px-3.5 py-2.5 font-mono tabular-nums">
+                        <td className="px-4 py-3.5 font-mono tabular-nums">
                           {b.durationMs != null
                             ? `${(b.durationMs / 1000).toFixed(2)}s`
                             : "—"}
                         </td>
-                        <td className="px-3.5 py-2.5 text-right">
+                        <td className="px-4 py-3.5 text-right">
                           <Button
                             variant="outline"
                             size="sm"

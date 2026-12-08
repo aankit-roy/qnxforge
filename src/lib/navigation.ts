@@ -9,6 +9,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "overview",
         label: "Overview",
+        emoji: "🧭",
         href: "/",
         icon: "layout-dashboard",
         section: "workspace",
@@ -18,6 +19,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "projects",
         label: "Projects",
+        emoji: "📁",
         href: "/projects",
         icon: "folder-git-2",
         section: "workspace",
@@ -27,6 +29,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "build-center",
         label: "Build Center",
+        emoji: "⚡",
         href: "/build-center",
         icon: "hammer",
         section: "workspace",
@@ -42,6 +45,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "compiler",
         label: "Compiler",
+        emoji: "🛠️",
         href: "/compiler",
         icon: "cpu",
         section: "development",
@@ -51,6 +55,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "diagnostics",
         label: "Diagnostics",
+        emoji: "🩺",
         href: "/diagnostics",
         icon: "stethoscope",
         section: "development",
@@ -60,6 +65,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "configuration",
         label: "Configuration",
+        emoji: "⚙️",
         href: "/configuration",
         icon: "sliders-horizontal",
         section: "development",
@@ -69,6 +75,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "terminal",
         label: "Terminal / Logs",
+        emoji: "🖥️",
         href: "/terminal",
         icon: "terminal",
         section: "development",
@@ -84,6 +91,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "history",
         label: "Build History",
+        emoji: "🕒",
         href: "/history",
         icon: "history",
         section: "history",
@@ -93,6 +101,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "reports",
         label: "Reports",
+        emoji: "📊",
         href: "/reports",
         icon: "file-bar-chart",
         section: "history",
@@ -108,6 +117,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "environment",
         label: "QNX Environment",
+        emoji: "🔌",
         href: "/environment",
         icon: "server-cog",
         section: "system",
@@ -117,6 +127,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: "settings",
         label: "Settings",
+        emoji: "🔧",
         href: "/settings",
         icon: "settings",
         section: "system",

@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border-subtle bg-surface text-ink",
+        "rounded-2xl border border-border-subtle bg-surface text-ink transition-colors",
         "shadow-[var(--shadow-card)]",
         className
       )}
@@ -24,7 +24,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex items-start justify-between gap-4 border-b border-border-subtle px-5 py-3.5",
+        "flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle px-6 py-4",
         className
       )}
       {...props}
@@ -39,7 +39,7 @@ export function CardTitle({
   return (
     <h2
       className={cn(
-        "text-sm font-semibold tracking-tight text-ink",
+        "text-base font-semibold tracking-tight text-ink",
         className
       )}
       {...props}
@@ -53,7 +53,7 @@ export function CardDescription({
 }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-xs text-ink-secondary", className)}
+      className={cn("text-sm text-ink-secondary leading-relaxed", className)}
       {...props}
     />
   );
@@ -63,7 +63,7 @@ export function CardContent({
   className,
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-5", className)} {...props} />;
+  return <div className={cn("p-6", className)} {...props} />;
 }
 
 export function CardFooter({
@@ -73,7 +73,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 border-t border-border-subtle px-5 py-3 text-xs text-ink-secondary",
+        "flex items-center justify-between gap-3 border-t border-border-subtle px-6 py-3.5 text-sm text-ink-secondary",
         className
       )}
       {...props}

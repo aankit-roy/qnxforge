@@ -41,9 +41,9 @@ export function ProjectFormModal({
   onClose,
   onCreated,
 }: ProjectFormModalProps) {
-  const [modeOverride, setModeOverride] = useState<"scaffold" | "import" | null>(
-    null
-  );
+  const [modeOverride, setModeOverride] = useState<
+    "scaffold" | "import" | null
+  >(null);
   const mode = modeOverride ?? initialMode;
   const [name, setName] = useState("");
   const [directory, setDirectory] = useState("D:\\qnx-projects\\hello-qnx");
@@ -202,22 +202,22 @@ export function ProjectFormModal({
       onClose={handleClose}
       title={
         mode === "scaffold"
-          ? "Create New QNX Project"
-          : "Import Existing QNX Project"
+          ? "➕ Create New QNX Project"
+          : "📂 Import Existing QNX Project"
       }
       description={
         mode === "scaffold"
           ? "Scaffold a standalone QNX SDP 8.0 C/C++ project on disk and register it in SQLite."
-          : "Validate and register an existing local Windows 11 QNX project directory."
+          : "Browse or paste a local Windows 11 QNX project directory to validate and register it."
       }
-      className="max-w-xl"
+      className="max-w-2xl"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid grid-cols-2 gap-2 rounded-lg border border-border-subtle bg-elevated/40 p-1">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-border-subtle bg-elevated/45 p-1">
           <button
             type="button"
             onClick={() => handleModeChange("scaffold")}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
               mode === "scaffold"
                 ? "bg-surface text-ink shadow-xs border border-border-subtle"
                 : "text-ink-secondary hover:text-ink"
@@ -228,7 +228,7 @@ export function ProjectFormModal({
           <button
             type="button"
             onClick={() => handleModeChange("import")}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
               mode === "import"
                 ? "bg-surface text-ink shadow-xs border border-border-subtle"
                 : "text-ink-secondary hover:text-ink"
@@ -238,9 +238,9 @@ export function ProjectFormModal({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <label className="space-y-1 sm:col-span-2">
-            <span className="text-[11px] font-medium text-ink">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label className="space-y-1.5 sm:col-span-2">
+            <span className="text-xs font-semibold text-ink">
               Project Name
             </span>
             <input
@@ -249,12 +249,12 @@ export function ProjectFormModal({
               value={name}
               onChange={(e) => handleNameChange(e.target.value)}
               placeholder="e.g. hello-qnx"
-              className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+              className="h-10 w-full rounded-xl border border-border-subtle bg-canvas px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </label>
 
-          <label className="space-y-1 sm:col-span-2">
-            <span className="text-[11px] font-medium text-ink">
+          <label className="space-y-1.5 sm:col-span-2">
+            <span className="text-xs font-semibold text-ink">
               Project Directory (Windows Path)
             </span>
             <div className="flex flex-wrap gap-2">
@@ -269,7 +269,7 @@ export function ProjectFormModal({
                   setDirCheckError(null);
                 }}
                 placeholder="D:\qnx-projects\hello-qnx"
-                className="h-9 min-w-[200px] flex-1 rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+                className="h-10 min-w-[220px] flex-1 rounded-xl border border-border-subtle bg-canvas px-3.5 font-mono text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
               <Button
                 type="button"
@@ -280,9 +280,9 @@ export function ProjectFormModal({
                 title="Open Windows File Explorer folder picker (requires local agent)"
               >
                 {browsingDir ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <FolderOpen className="h-3.5 w-3.5" />
+                  <FolderOpen className="h-4 w-4" />
                 )}
                 {browsingDir ? "Picking..." : "Browse"}
               </Button>
@@ -294,17 +294,17 @@ export function ProjectFormModal({
                 disabled={checkingDir || browsingDir || !directory.trim()}
               >
                 {checkingDir ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <FolderSearch className="h-3.5 w-3.5" />
+                  <FolderSearch className="h-4 w-4" />
                 )}
                 Inspect
               </Button>
             </div>
           </label>
 
-          <label className="space-y-1">
-            <span className="text-[11px] font-medium text-ink">
+          <label className="space-y-1.5">
+            <span className="text-xs font-semibold text-ink">
               Target Architecture
             </span>
             <select
@@ -312,21 +312,21 @@ export function ProjectFormModal({
               onChange={(e) =>
                 setTargetArchitecture(e.target.value as TargetArchitecture)
               }
-              className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+              className="h-10 w-full rounded-xl border border-border-subtle bg-canvas px-3 text-sm text-ink focus:border-accent focus:outline-none"
             >
               <option value="x86_64">x86_64 (gcc_ntox86_64)</option>
               <option value="aarch64le">aarch64le (gcc_ntoaarch64le)</option>
             </select>
           </label>
 
-          <label className="space-y-1">
-            <span className="text-[11px] font-medium text-ink">
+          <label className="space-y-1.5">
+            <span className="text-xs font-semibold text-ink">
               Build Profile
             </span>
             <select
               value={buildProfile}
               onChange={(e) => setBuildProfile(e.target.value as BuildProfile)}
-              className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+              className="h-10 w-full rounded-xl border border-border-subtle bg-canvas px-3 text-sm text-ink focus:border-accent focus:outline-none"
             >
               <option value="debug">debug (-g -O0 -Wall -Wextra)</option>
               <option value="release">release (-O2 -Wall)</option>
@@ -334,28 +334,28 @@ export function ProjectFormModal({
           </label>
 
           {mode === "scaffold" ? (
-            <label className="space-y-1">
-              <span className="text-[11px] font-medium text-ink">
+            <label className="space-y-1.5 sm:col-span-2">
+              <span className="text-xs font-semibold text-ink">
                 Starter Language
               </span>
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as "c" | "cpp")}
-                className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+                className="h-10 w-full rounded-xl border border-border-subtle bg-canvas px-3 text-sm text-ink focus:border-accent focus:outline-none"
               >
                 <option value="c">C (qcc + Makefile)</option>
                 <option value="cpp">C++ (q++ + Makefile)</option>
               </select>
             </label>
           ) : (
-            <label className="space-y-1">
-              <span className="text-[11px] font-medium text-ink">
+            <label className="space-y-1.5 sm:col-span-2">
+              <span className="text-xs font-semibold text-ink">
                 Project Type
               </span>
               <select
                 value={projectType}
                 onChange={(e) => setProjectType(e.target.value as ProjectType)}
-                className="h-9 w-full rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+                className="h-10 w-full rounded-xl border border-border-subtle bg-canvas px-3 text-sm text-ink focus:border-accent focus:outline-none"
               >
                 <option value="qnx-make">QNX Make (Makefile / common.mk)</option>
                 <option value="qcc-direct">Direct qcc / q++ Sources</option>
@@ -364,8 +364,8 @@ export function ProjectFormModal({
             </label>
           )}
 
-          <label className="space-y-1 sm:col-span-2">
-            <span className="text-[11px] font-medium text-ink">
+          <label className="space-y-1.5 sm:col-span-2">
+            <span className="text-xs font-semibold text-ink">
               Description (optional)
             </span>
             <textarea
@@ -373,13 +373,13 @@ export function ProjectFormModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Short summary of this QNX target application or service..."
-              className="w-full rounded-lg border border-border-subtle bg-canvas px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+              className="w-full rounded-xl border border-border-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </label>
         </div>
 
         {dirCheckError ? (
-          <div className="flex items-start gap-2 rounded-lg border border-error/30 bg-error/10 p-2.5 text-xs text-error">
+          <div className="flex items-start gap-2.5 rounded-xl border border-error/30 bg-error/10 p-3 text-sm text-error">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{dirCheckError}</span>
           </div>
@@ -387,39 +387,39 @@ export function ProjectFormModal({
 
         {dirCheck ? (
           <div
-            className={`space-y-1.5 rounded-lg border p-3 text-xs ${
+            className={`space-y-1.5 rounded-xl border p-3.5 text-sm ${
               dirCheck.isValidCandidate
                 ? "border-success/30 bg-success/10 text-ink"
                 : "border-warning/30 bg-warning/10 text-ink"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 font-medium">
+              <span className="flex items-center gap-2 font-medium">
                 {dirCheck.isValidCandidate ? (
-                  <CheckCircle2 className="h-4 w-4 text-success" />
+                  <CheckCircle2 className="h-4.5 w-4.5 text-success" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-warning" />
+                  <AlertCircle className="h-4.5 w-4.5 text-warning" />
                 )}
                 {dirCheck.exists
                   ? dirCheck.isValidCandidate
-                    ? "Valid QNX project structure detected"
-                    : "Directory needs QNX project files"
+                    ? "✅ Valid QNX project structure detected"
+                    : "⚠️ Directory needs QNX project files"
                   : mode === "scaffold"
-                  ? "New directory will be created on disk"
-                  : "Directory does not exist on disk"}
+                  ? "📁 New directory will be created on disk"
+                  : "❌ Directory does not exist on disk"}
               </span>
               {dirCheck.suggestedType ? (
                 <Badge tone="accent">{dirCheck.suggestedType}</Badge>
               ) : null}
             </div>
             {dirCheck.warning && !(mode === "scaffold" && !dirCheck.exists) ? (
-              <p className="text-[11px] text-ink-secondary">{dirCheck.warning}</p>
+              <p className="text-xs text-ink-secondary">{dirCheck.warning}</p>
             ) : null}
           </div>
         ) : null}
 
         {mode === "scaffold" ? (
-          <div className="rounded-lg border border-border-subtle bg-elevated/40 px-3 py-2 text-[11px] text-ink-secondary">
+          <div className="rounded-xl border border-border-subtle bg-elevated/40 px-4 py-3 text-xs text-ink-secondary">
             Creates <code className="font-mono text-ink">Makefile</code> and{" "}
             <code className="font-mono text-ink">
               src/{language === "cpp" ? "main.cpp" : "main.c"}
@@ -430,19 +430,24 @@ export function ProjectFormModal({
         ) : null}
 
         {submitError ? (
-          <div className="flex items-start gap-2 rounded-lg border border-error/30 bg-error/10 p-2.5 text-xs text-error">
+          <div className="flex items-start gap-2.5 rounded-xl border border-error/30 bg-error/10 p-3 text-sm text-error">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{submitError}</span>
           </div>
         ) : null}
 
-        <div className="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
-          <Button type="button" variant="ghost" size="sm" onClick={handleClose}>
+        <div className="flex items-center justify-end gap-2.5 border-t border-border-subtle pt-4">
+          <Button
+            type="button"
+            variant="ghost"
+            size="md"
+            onClick={handleClose}
+          >
             Cancel
           </Button>
           <Button type="submit" variant="primary" size="md" disabled={submitting}>
             {submitting ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : null}
             {submitting
               ? "Saving..."
