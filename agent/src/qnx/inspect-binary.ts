@@ -124,21 +124,22 @@ async function isElfBinary(filePath: string): Promise<boolean> {
 }
 
 async function findElfFilesInBuild(projectDir: string): Promise<string[]> {
-  const buildDir = path.join(projectDir, "build");
   const results: string[] = [];
+  const skipDirs = new Set([".git", "node_modules", ".qnxforge", ".next"]);
 
   async function walk(dir: string, relBase: string, depth: number) {
-    if (depth > 3 || results.length >= 6) return;
+    if (depth > 5 || results.length >= 6) return;
     const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
     for (const entry of entries) {
       if (results.length >= 6) break;
+      if (entry.isDirectory() && skipDirs.has(entry.name)) continue;
       const full = path.join(dir, entry.name);
       const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
       if (entry.isDirectory()) {
         await walk(full, rel, depth + 1);
       } else if (entry.isFile()) {
         const ext = path.extname(entry.name).toLowerCase();
-        if ([".o", ".obj", ".d", ".log", ".txt"].includes(ext)) continue;
+        if ([".o", ".obj", ".d", ".log", ".txt", ".a", ".c", ".cpp", ".h", ".hpp", ".md", ".use", ".pinfo", ".sh", ".fs", ".vs", ".vert", ".frag", ".inc"].includes(ext)) continue;
         if (await isElfBinary(full)) {
           results.push(rel);
         }
@@ -146,7 +147,7 @@ async function findElfFilesInBuild(projectDir: string): Promise<string[]> {
     }
   }
 
-  await walk(buildDir, "build", 0);
+  await walk(projectDir, "", 0);
   return results;
 }
 

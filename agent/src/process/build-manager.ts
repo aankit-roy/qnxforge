@@ -287,11 +287,27 @@ export async function startQnxBuild(
         : req.action === "rebuild"
         ? ["clean", "all"]
         : ["all"];
-    args = [`TARGET_VARIANT=${req.targetVariant}`];
-    if (sanitizedFlags.length > 0 && req.action !== "clean") {
-      args.push(`CFLAGS=${sanitizedFlags.join(" ")}`);
+
+    const hasCommonMk = await fs
+      .access(path.join(projectDirectory, "common.mk"))
+      .then(() => true)
+      .catch(() => false);
+    const makefileText = await fs
+      .readFile(path.join(projectDirectory, "Makefile"), "utf-8")
+      .catch(() => "");
+    const isQnxRecursive =
+      hasCommonMk || /\brecurse\.mk\b|\bqtargets\.mk\b/.test(makefileText);
+
+    if (isQnxRecursive) {
+      const cpu = req.targetVariant.includes("aarch64") ? "aarch64" : "x86_64";
+      args = [`CPULIST=${cpu}`, ...makeTargets];
+    } else {
+      args = [`TARGET_VARIANT=${req.targetVariant}`];
+      if (sanitizedFlags.length > 0 && req.action !== "clean") {
+        args.push(`CFLAGS=${sanitizedFlags.join(" ")}`);
+      }
+      args.push(...makeTargets);
     }
-    args.push(...makeTargets);
   } else {
     const compilerPath =
       req.mode === "qpp" ? envReport.qppPath : envReport.qccPath;
