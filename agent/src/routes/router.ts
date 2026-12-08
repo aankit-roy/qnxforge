@@ -11,6 +11,7 @@ import {
   discoverQnxInstallations,
   verifyQnxEnvironment,
 } from "../qnx/detect.js";
+import { inspectBuiltQnxArtifacts } from "../qnx/inspect-binary.js";
 import {
   validateSafeLocalDirectoryInput,
   verifyBearerToken,
@@ -238,6 +239,38 @@ export async function handleAgentRequest(
       return;
     }
     sendJson(res, 200, snapshot);
+    return;
+  }
+
+  if (method === "POST" && pathname === "/artifacts/inspect") {
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(req);
+    } catch {
+      sendJson(res, 400, { error: "Invalid JSON body." });
+      return;
+    }
+
+    const projectDirectory =
+      typeof body.projectDirectory === "string" ? body.projectDirectory : "";
+    const qnxBasePath =
+      typeof body.qnxBasePath === "string" ? body.qnxBasePath : undefined;
+
+    try {
+      const inspection = await inspectBuiltQnxArtifacts({
+        projectDirectory,
+        qnxBasePath,
+        defaultQnxBase: config.defaultQnxBase,
+      });
+      sendJson(res, 200, inspection);
+    } catch (err) {
+      sendJson(res, 400, {
+        error:
+          err instanceof Error
+            ? err.message
+            : "Failed to inspect QNX build artifacts.",
+      });
+    }
     return;
   }
 

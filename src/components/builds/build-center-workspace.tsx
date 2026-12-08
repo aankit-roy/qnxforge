@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  Binary,
   Cpu,
   FolderGit2,
   Hammer,
@@ -14,6 +15,7 @@ import {
   Trash,
 } from "lucide-react";
 import { useAgentStatus } from "@/components/agent/agent-status-provider";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -36,6 +38,28 @@ import { BuildStatusBadge } from "./build-status-badge";
 import { CompilerTerminalViewer } from "./compiler-terminal-viewer";
 
 const FLAG_OPTIONS = ["-Wall", "-Wextra", "-Werror", "-g", "-O0", "-O2"] as const;
+
+interface ArtifactInspectionPayload {
+  projectDirectory: string;
+  mkifsAvailable: boolean;
+  mkqnximageAvailable: boolean;
+  qemuAvailable: boolean;
+  qemuBinary: string | null;
+  artifacts: {
+    relativePath: string;
+    sizeBytes: number;
+    elfClass: string | null;
+    machine: string | null;
+    elfType: string | null;
+    neededLibraries: string[];
+    sections: {
+      text: number;
+      data: number;
+      bss: number;
+      dec: number;
+    } | null;
+  }[];
+}
 
 export function BuildCenterWorkspace() {
   const { status: agentStatus } = useAgentStatus();
@@ -64,6 +88,10 @@ export function BuildCenterWorkspace() {
   const [cancelling, setCancelling] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [elapsedMs, setElapsedMs] = useState<number>(0);
+  const [artifactReport, setArtifactReport] =
+    useState<ArtifactInspectionPayload | null>(null);
+  const [inspectingArtifact, setInspectingArtifact] = useState(false);
+  const [artifactError, setArtifactError] = useState<string | null>(null);
 
   const lastSeqRef = useRef(0);
   useEffect(() => {
@@ -231,6 +259,8 @@ export function BuildCenterWorkspace() {
     }
     setStarting(true);
     setActionError(null);
+    setArtifactReport(null);
+    setArtifactError(null);
     setLogs([]);
     setLastSeq(0);
     setElapsedMs(0);
@@ -296,6 +326,8 @@ export function BuildCenterWorkspace() {
 
   const handleInspectExistingBuild = async (buildId: string) => {
     setActionError(null);
+    setArtifactReport(null);
+    setArtifactError(null);
     const res = await fetch(`/api/builds/${encodeURIComponent(buildId)}`, {
       cache: "no-store",
     });
@@ -307,6 +339,28 @@ export function BuildCenterWorkspace() {
         detail.logs.length > 0 ? detail.logs[detail.logs.length - 1].seq : 0
       );
       setElapsedMs(detail.build.durationMs ?? 0);
+    }
+  };
+
+  const handleInspectArtifact = async () => {
+    if (!activeBuild) return;
+    setInspectingArtifact(true);
+    setArtifactError(null);
+    try {
+      const res = await fetch(
+        `/api/builds/${encodeURIComponent(activeBuild.id)}/inspect-artifact`,
+        { method: "POST" }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        setArtifactError(data.error ?? "Failed to inspect compiled ELF.");
+        return;
+      }
+      setArtifactReport(data as ArtifactInspectionPayload);
+    } catch {
+      setArtifactError("Unable to reach artifact inspection API.");
+    } finally {
+      setInspectingArtifact(false);
     }
   };
 
@@ -656,6 +710,124 @@ export function BuildCenterWorkspace() {
         isRunning={Boolean(isRunning)}
         onClearView={() => setLogs([])}
       />
+
+      {/* Compiled QNX ELF Binary & Target Readiness */}
+      {activeBuild && activeBuild.status === "SUCCESS" ? (
+        <Card>
+          <CardHeader>
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <Binary className="h-4 w-4 text-accent" />
+                <CardTitle>Compiled QNX ELF & Target Verification</CardTitle>
+              </div>
+              <CardDescription>
+                Inspect generated QNX Neutrino ELF headers and shared libraries
+                using SDP 8.0 readelf/size tools
+              </CardDescription>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={inspectingArtifact}
+              onClick={() => void handleInspectArtifact()}
+            >
+              <Binary className="h-3.5 w-3.5" />
+              {inspectingArtifact ? "Inspecting..." : "Inspect Compiled ELF"}
+            </Button>
+          </CardHeader>
+          <CardContent className="space-y-4 text-xs">
+            {artifactError ? (
+              <p className="text-error">{artifactError}</p>
+            ) : !artifactReport ? (
+              <p className="text-ink-secondary">
+                Click <strong>Inspect Compiled ELF</strong> to verify ELF64
+                machine architecture, section sizes, and QNX target runtime
+                readiness.
+              </p>
+            ) : (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
+                    <div className="text-[11px] text-ink-secondary">
+                      mkifs Image Tool
+                    </div>
+                    <div className="mt-1 font-medium text-ink">
+                      {artifactReport.mkifsAvailable
+                        ? "Available (QNX SDP 8.0)"
+                        : "Unavailable"}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
+                    <div className="text-[11px] text-ink-secondary">
+                      mkqnximage Script
+                    </div>
+                    <div className="mt-1 font-medium text-ink">
+                      {artifactReport.mkqnximageAvailable
+                        ? "Available"
+                        : "Unavailable"}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-border-subtle bg-elevated/35 p-3">
+                    <div className="text-[11px] text-ink-secondary">
+                      QEMU Hypervisor
+                    </div>
+                    <div className="mt-1 font-medium text-ink">
+                      {artifactReport.qemuAvailable
+                        ? "Installed on Windows host"
+                        : "Not installed (install QEMU for VM boot)"}
+                    </div>
+                  </div>
+                </div>
+
+                {artifactReport.artifacts.length === 0 ? (
+                  <p className="text-ink-secondary">
+                    No compiled ELF binaries found under{" "}
+                    <code className="font-mono">build/</code>.
+                  </p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {artifactReport.artifacts.map((art) => (
+                      <div
+                        key={art.relativePath}
+                        className="rounded-lg border border-border-subtle bg-elevated/35 p-3.5 space-y-2"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <code className="font-mono font-semibold text-ink">
+                            {art.relativePath}
+                          </code>
+                          <div className="flex flex-wrap gap-1.5">
+                            {art.elfClass ? (
+                              <Badge tone="accent">{art.elfClass}</Badge>
+                            ) : null}
+                            {art.machine ? (
+                              <Badge tone="success">{art.machine}</Badge>
+                            ) : null}
+                            <Badge tone="neutral">
+                              {art.sizeBytes.toLocaleString()} bytes
+                            </Badge>
+                          </div>
+                        </div>
+                        {art.sections ? (
+                          <div className="font-mono text-[11px] text-ink-secondary">
+                            Sections: .text={art.sections.text}B · .data=
+                            {art.sections.data}B · .bss={art.sections.bss}B ·
+                            total={art.sections.dec}B
+                          </div>
+                        ) : null}
+                        {art.neededLibraries.length > 0 ? (
+                          <div className="font-mono text-[11px] text-ink-secondary">
+                            NEEDED: {art.neededLibraries.join(", ")}
+                          </div>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      ) : null}
 
       {/* Recent Builds Strip */}
       <Card>

@@ -9,7 +9,9 @@
     "lint": "eslint",
     "agent:dev": "npm --prefix agent run dev",
     "agent:build": "npm --prefix agent run build",
-    "agent:start": "npm --prefix agent run start"
+    "agent:start": "npm --prefix agent run start",
+    "setup": "node scripts/setup.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
