@@ -12,6 +12,7 @@ import {
   verifyQnxEnvironment,
 } from "../qnx/detect.js";
 import { inspectBuiltQnxArtifacts } from "../qnx/inspect-binary.js";
+import { pickWindowsDirectory } from "../qnx/pick-directory.js";
 import {
   validateSafeLocalDirectoryInput,
   verifyBearerToken,
@@ -269,6 +270,31 @@ export async function handleAgentRequest(
           err instanceof Error
             ? err.message
             : "Failed to inspect QNX build artifacts.",
+      });
+    }
+    return;
+  }
+
+  if (method === "POST" && pathname === "/filesystem/pick-directory") {
+    let body: Record<string, unknown> = {};
+    try {
+      body = await readJsonBody(req);
+    } catch {
+      body = {};
+    }
+
+    const initialPath =
+      typeof body.initialPath === "string" ? body.initialPath : undefined;
+
+    try {
+      const picked = await pickWindowsDirectory(initialPath);
+      sendJson(res, 200, picked);
+    } catch (err) {
+      sendJson(res, 500, {
+        error:
+          err instanceof Error
+            ? err.message
+            : "Failed to open Windows folder picker.",
       });
     }
     return;

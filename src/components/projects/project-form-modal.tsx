@@ -1,7 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, FolderSearch, Loader2 } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  FolderOpen,
+  FolderSearch,
+  Loader2,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -35,7 +41,10 @@ export function ProjectFormModal({
   onClose,
   onCreated,
 }: ProjectFormModalProps) {
-  const [mode, setMode] = useState<"scaffold" | "import">(initialMode);
+  const [modeOverride, setModeOverride] = useState<"scaffold" | "import" | null>(
+    null
+  );
+  const mode = modeOverride ?? initialMode;
   const [name, setName] = useState("");
   const [directory, setDirectory] = useState("D:\\qnx-projects\\hello-qnx");
   const [directoryEdited, setDirectoryEdited] = useState(false);
@@ -46,14 +55,20 @@ export function ProjectFormModal({
   const [buildProfile, setBuildProfile] = useState<BuildProfile>("debug");
   const [language, setLanguage] = useState<"c" | "cpp">("c");
 
+  const [browsingDir, setBrowsingDir] = useState(false);
   const [checkingDir, setCheckingDir] = useState(false);
   const [dirCheck, setDirCheck] = useState<ProjectDirectoryCheck | null>(null);
   const [dirCheckError, setDirCheckError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  const handleClose = () => {
+    setModeOverride(null);
+    onClose();
+  };
+
   const handleModeChange = (nextMode: "scaffold" | "import") => {
-    setMode(nextMode);
+    setModeOverride(nextMode);
     setSubmitError(null);
     setDirCheck(null);
     setDirCheckError(null);
@@ -92,6 +107,55 @@ export function ProjectFormModal({
     }
   };
 
+  const handleBrowseFolder = async () => {
+    setBrowsingDir(true);
+    setDirCheck(null);
+    setDirCheckError(null);
+    try {
+      const res = await fetch("/api/projects/browse-directory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          initialPath: directory.trim() || "D:\\qnx-projects",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setDirCheckError(
+          data.error ?? "Unable to open Windows folder picker."
+        );
+        return;
+      }
+      if (data.cancelled || !data.directory) {
+        return;
+      }
+
+      setDirectoryEdited(true);
+      setDirectory(data.directory);
+
+      if (!name.trim()) {
+        const folderName =
+          data.directory.split(/[\\/]/).filter(Boolean).pop() ?? "";
+        if (folderName) {
+          setName(folderName);
+        }
+      }
+
+      if (!data.validPath) {
+        setDirCheckError(data.error ?? "Selected directory is restricted.");
+      } else if (data.inspection) {
+        setDirCheck(data.inspection);
+        if (data.inspection.suggestedType) {
+          setProjectType(data.inspection.suggestedType);
+        }
+      }
+    } catch {
+      setDirCheckError("Unable to reach Windows folder picker endpoint.");
+    } finally {
+      setBrowsingDir(false);
+    }
+  };
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setSubmitting(true);
@@ -124,7 +188,7 @@ export function ProjectFormModal({
       setDirectoryEdited(false);
       setDirCheck(null);
       setDirCheckError(null);
-      onClose();
+      handleClose();
     } catch {
       setSubmitError("Network error while saving project.");
     } finally {
@@ -135,7 +199,7 @@ export function ProjectFormModal({
   return (
     <Modal
       open={open}
-      onClose={onClose}
+      onClose={handleClose}
       title={
         mode === "scaffold"
           ? "Create New QNX Project"
@@ -193,7 +257,7 @@ export function ProjectFormModal({
             <span className="text-[11px] font-medium text-ink">
               Project Directory (Windows Path)
             </span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <input
                 type="text"
                 required
@@ -205,14 +269,29 @@ export function ProjectFormModal({
                   setDirCheckError(null);
                 }}
                 placeholder="D:\qnx-projects\hello-qnx"
-                className="h-9 flex-1 rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+                className="h-9 min-w-[200px] flex-1 rounded-lg border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                onClick={handleBrowseFolder}
+                disabled={browsingDir || checkingDir}
+                title="Open Windows File Explorer folder picker (requires local agent)"
+              >
+                {browsingDir ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <FolderOpen className="h-3.5 w-3.5" />
+                )}
+                {browsingDir ? "Picking..." : "Browse"}
+              </Button>
               <Button
                 type="button"
                 variant="outline"
                 size="md"
                 onClick={handleValidateDirectory}
-                disabled={checkingDir || !directory.trim()}
+                disabled={checkingDir || browsingDir || !directory.trim()}
               >
                 {checkingDir ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -358,7 +437,7 @@ export function ProjectFormModal({
         ) : null}
 
         <div className="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
-          <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+          <Button type="button" variant="ghost" size="sm" onClick={handleClose}>
             Cancel
           </Button>
           <Button type="submit" variant="primary" size="md" disabled={submitting}>
