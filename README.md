@@ -33,6 +33,27 @@ QNX SDP 8.0 Toolchain (qcc.exe, q++.exe, make.exe, ntox86_64-readelf, ntoaarch64
 
 ---
 
+## Target QNX Version, Architecture & Toolchain
+
+| Component | Details |
+| :--- | :--- |
+| **QNX Version** | **QNX Software Development Platform (SDP) 8.0** (tested with `C:\QNX\qnx800_2` via QNX Everywhere) |
+| **Targets** | `12.2.0,gcc_ntox86_64` (**x86_64 QEMU** & x86_64 targets) and `12.2.0,gcc_ntoaarch64le` (**ARM64 / Raspberry Pi 4** hardware targets) |
+| **Toolchain Used** | `qcc.exe`, `q++.exe` (GCC 12.2.0 QNX compiler driver), GNU `make.exe`, `ntox86_64-readelf.exe`, `ntoaarch64-readelf.exe`, `size.exe`, `mkifs.exe`, `mkqnximage.bat` |
+| **Host OS** | Windows 11 + Node.js `20.9+` |
+
+---
+
+## Key Features
+
+- **QNX Environment Verifier (`/environment`):** Auto-detects QNX SDP 8.0 folders, verifies `QNX_HOST` / `QNX_TARGET` / `MAKEFLAGS`, and enumerates `qcc -V` compilation targets.
+- **Projects Workspace & Native Folder Picker (`/projects`):** Create new QNX C/C++ Makefile projects, import existing QNX directories with native Windows folder selection and metadata inspection, and inspect source files in **Monaco Editor**.
+- **Build Center & Live Terminal (`/build-center`, `/terminal`):** Run `make`, `qcc`, or `q++` builds, cancel active Windows process trees, stream timestamped stdout/stderr logs, and run **Inspect Compiled ELF** for ELF64 header, section sizes (`.text`, `.data`, `.bss`), shared libraries (`libc.so.6`), and `mkifs` / QEMU availability.
+- **Diagnostics Analyzer (`/diagnostics`):** Parses `qcc` / `ld` / `make` diagnostics, groups repeated header errors with expandable per-line locations, jumps to the failing line in Monaco, and displays rule-based QNX troubleshooting plus optional AI suggestions.
+- **Configuration Validator, History & Reports (`/configuration`, `/history`, `/reports`):** Read-only Makefile & target alignment validation, searchable SQLite build history, and Markdown / JSON / `.log` exports.
+
+---
+
 ## Prerequisites
 
 1. **Windows 11**
@@ -41,10 +62,10 @@ QNX SDP 8.0 Toolchain (qcc.exe, q++.exe, make.exe, ntox86_64-readelf, ntoaarch64
 
 ---
 
-## Quick Start (One-Step Setup)
+## Quick Start (Build & Run Instructions)
 
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/aankit-roy/qnxforge.git
 cd qnxforge
 npm install
 npm run setup
